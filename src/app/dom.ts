@@ -39,3 +39,24 @@ export function append(parent: Node, children: readonly Child[]): void {
 export function clear(el: Element): void {
   el.replaceChildren();
 }
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** Same idea as h(), for SVG elements (they need their own namespace). */
+export function svg<K extends keyof SVGElementTagNameMap>(
+  tag: K,
+  props: Props = {},
+  ...children: Child[]
+): SVGElementTagNameMap[K] {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (value === undefined || value === null || value === false) continue;
+    if (typeof value === 'function') {
+      if (name.startsWith('on')) el.addEventListener(name.slice(2).toLowerCase(), value);
+    } else {
+      el.setAttribute(name, value === true ? '' : String(value));
+    }
+  }
+  append(el, children);
+  return el;
+}

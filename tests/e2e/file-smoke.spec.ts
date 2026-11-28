@@ -4,74 +4,17 @@
  * that is not file:, data: or blob:.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-
-const DIST = fileURLToPath(new URL('../../dist/index.html', import.meta.url));
-const PAGE_URL = pathToFileURL(DIST).href;
-
-interface Watch {
-  problems: string[];
-  requests: string[];
-  dialogs: string[];
-}
-
-function watch(page: Page): Watch {
-  const w: Watch = { problems: [], requests: [], dialogs: [] };
-  page.on('console', (m) => {
-    if (m.type() === 'error' || m.type() === 'warning')
-      w.problems.push(`console.${m.type()}: ${m.text()}`);
-  });
-  page.on('pageerror', (e) => w.problems.push(`pageerror: ${e.message}`));
-  page.on('request', (r) => w.requests.push(r.url()));
-  page.on('dialog', async (d) => {
-    w.dialogs.push(d.message());
-    await d.dismiss();
-  });
-  return w;
-}
-
-function expectClean(w: Watch): void {
-  expect(w.problems).toEqual([]);
-  expect(w.dialogs).toEqual([]);
-  const bad = w.requests.filter((u) => !/^(file|data|blob):/.test(u));
-  expect(bad).toEqual([]);
-}
-
-async function open(page: Page): Promise<Watch> {
-  const w = watch(page);
-  await page.goto(PAGE_URL);
-  return w;
-}
-
-async function createProfile(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'New player' }).click();
-  await page.getByLabel('Nickname').fill(name);
-  await page.getByRole('button', { name: 'Start' }).click();
-  await expect(page.getByRole('heading', { name: `Hi, ${name}!` })).toBeVisible();
-}
-
-async function readExport(
-  page: Page,
-  buttonName: string | RegExp,
-): Promise<{ text: string; file: string }> {
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: buttonName }).click(),
-  ]);
-  return { text: readFileSync(await download.path(), 'utf8'), file: download.suggestedFilename() };
-}
-
-async function storageKeys(page: Page): Promise<string[]> {
-  return page.evaluate(() => Object.keys(window.localStorage).sort());
-}
-
-async function deleteProfile(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: `Delete ${name}` }).click();
-  await page.getByRole('button', { name: 'I still want to delete' }).click();
-  await page.getByRole('button', { name: 'Yes, delete' }).click();
-  await expect(page.getByRole('button', { name: `Play as ${name}` })).toHaveCount(0);
-}
+import {
+  DIST,
+  createProfile,
+  deleteProfile,
+  expectClean,
+  open,
+  readExport,
+  storageKeys,
+  type Watch,
+} from './helpers';
 
 test.beforeAll(() => {
   if (!existsSync(DIST)) throw new Error('dist/index.html not found. Run "npm run build" first.');
@@ -273,13 +216,11 @@ test('AC-M0.6: markup in a nickname is shown as text and never runs', async ({ p
   file.profiles[0]!.id = 'c'.repeat(32);
   file.profiles[0]!.name = '<script>alert(2)</script>';
   delete file.checksum;
-  await page
-    .locator('#import-file')
-    .setInputFiles({
-      name: 'x.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(file)),
-    });
+  await page.locator('#import-file').setInputFiles({
+    name: 'x.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
   await expect(page.getByRole('dialog')).toContainText('<script>alert(2)');
   await page.getByRole('button', { name: 'Restore anyway' }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();

@@ -11,14 +11,14 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong. Mã tiêu chí nghiệm thu: `AC-Mx.
 | Milestone | Mục tiêu | Kết quả demo được | Trạng thái |
 |---|---|---|---|
 | **M0** | Nền móng chạy được từ `file://` | Mở `index.html`, tạo hồ sơ, đổi ngôn ngữ, xuất/nhập JSON | **Xong** (2026-11-28) |
-| **M1** | Chế độ Học: Stage 0–1 | Làm Lesson 0 và L1.1–L1.7 với bàn phím ảo màu ngón | Chưa bắt đầu |
+| **M1** | Chế độ Học: Stage 0–1 | Làm Lesson 0 và L1.1–L1.7 với bàn phím ảo màu ngón | **Xong** (2026-11-28) |
 | **M2** | Engine game Giọt Nước | Chơi G1.1 trọn vẹn: nước dâng, điểm, combo, tổng kết | Chưa bắt đầu |
 | **M3** | Nội dung Stage 1–3 + boss + mờ dần bàn phím | Chơi toàn bộ lộ trình MVP | Chưa bắt đầu |
 | **M4** | Giữ chân người chơi | Streak, badge, kỷ lục, heatmap, luyện phím yếu, nhắc sao lưu | Chưa bắt đầu |
 | **M5** | Hoàn thiện và phát hành | Âm thanh, a11y, device gate, ma trận trình duyệt, zip + README | Chưa bắt đầu |
 | **M6** | (sau MVP) Stage 4–5 | Từ dài, số, dấu câu, câu | Chưa bắt đầu |
 
-**Trạng thái hiện tại (2026-11-28):** M0 hoàn tất. Bộ kiểm tra sau milestone đều xanh: `test` (110 test), `build` (`dist/index.html` 152 KB), `verify:file` (11 test Playwright trên Chromium), `check:i18n` (111 key), `validate:words` (chưa có danh sách từ, script mới là bản tạm), `lint`. **Chưa bắt đầu M1.** Các câu hỏi mở đã được trả lời (xem bên dưới); sẵn sàng bắt đầu M1 khi chủ sản phẩm yêu cầu.
+**Trạng thái hiện tại (2026-11-28):** M0 và M1 hoàn tất. Bộ kiểm tra sau milestone đều xanh: `test` (274 test, 16 file), `build` (`dist/index.html` 205 KB), `verify:file` (26 test Playwright trên Chromium: 11 của M0 + 15 của M1), `check:i18n` (222 key), `validate:words` (27 từ hàng cơ sở; blocklist và duyệt tay là M3), `lint`. **Chưa bắt đầu M2.** Nên cho một trẻ thử M1 trước (xem "Việc mở sau M1").
 
 ---
 
@@ -77,17 +77,17 @@ Kiểm tay đã làm: ảnh chụp giao diện tiếng Việt (đủ dấu). **C
 
 **Phạm vi:** layout bàn phím, bàn phím ảo, sơ đồ tay, bộ sinh drill, lesson flow, input pipeline.
 
-- [ ] `qwerty-us.ts` đầy đủ (phím, ngón, gờ F/J, `charToKey`) + test layout
-- [ ] `keyboard-input.ts` theo SPEC mục 9 (key/code, repeat, modifiers, IME, Caps Lock, preventDefault, blur)
-- [ ] Component `keyboard-view` (màu ngón, mẫu ngón, nhãn ngón, phím kế tiếp sáng, phím sai nháy, Shift tay đối diện)
-- [ ] Component `hand-diagram` (SVG 2 bàn tay, ngón nhấp nháy)
-- [ ] `drill.ts` + test thuộc tính (GAME_RULES mục 15) + test tất định theo seed
-- [ ] `stats.ts`: accuracy, WPM, clean/dirty, keyStats gộp theo phiên (+ T6)
-- [ ] Màn `L0` (4 bước) và màn Lesson (3 drill), Lesson Result, ngưỡng qua bài 90%
-- [ ] Lưu `Progress` + `SessionSummary` + `keyStats` sau mỗi bài; ghi `activeMs`
-- [ ] `unlock.ts` cho Stage 0–1 + hiển thị khoá/lý do trên Home (bản đồ hành trình sơ bộ)
-- [ ] Dữ liệu `curriculum.ts` cho Stage 0–1 (từ LEVELS.md), lời hướng dẫn song ngữ
-- [ ] Unit test: drill generator, accuracy/WPM, matcher của lesson, unlock
+- [x] `qwerty-us.ts` đầy đủ (phím, ngón, gờ F/J, `charToKey`) + test layout
+- [x] `keyboard-input.ts` theo SPEC mục 9 (key/code, repeat, modifiers, IME, Caps Lock, preventDefault, blur) _(blur/tạm dừng chỉ áp dụng cho game nên làm ở M2)_
+- [x] Component `keyboard-view` (màu ngón, mẫu ngón, nhãn ngón, phím kế tiếp sáng, phím sai nháy, Shift tay đối diện)
+- [x] Component `hand-diagram` (SVG 2 bàn tay, ngón nhấp nháy)
+- [x] `drill.ts` + test thuộc tính (GAME_RULES mục 15) + test tất định theo seed
+- [x] `stats.ts`: accuracy, WPM, clean/dirty, keyStats gộp theo phiên (+ T6)
+- [x] Màn `L0` (4 bước) và màn Lesson (3 drill), Lesson Result, ngưỡng qua bài 90%
+- [x] Lưu `Progress` + `SessionSummary` + `keyStats` sau mỗi bài; ghi `activeMs`
+- [x] `unlock.ts` cho Stage 0–1 + hiển thị khoá/lý do trên Home (bản đồ hành trình sơ bộ)
+- [x] Dữ liệu `curriculum.ts` cho Stage 0–1 (từ LEVELS.md), lời hướng dẫn song ngữ
+- [x] Unit test: drill generator, accuracy/WPM, matcher của lesson, unlock
 
 **Nghiệm thu**
 - AC-M1.1: Làm L0 → mở L1.1 → qua L1.1…L1.7 theo thứ tự; bài sau khoá cho đến khi bài trước qua.
@@ -98,6 +98,23 @@ Kiểm tay đã làm: ảnh chụp giao diện tiếng Việt (đủ dấu). **C
 - AC-M1.6: Phím Space/`'`/`/` không kích hoạt hành vi trình duyệt (cuộn, tìm nhanh) trong bài.
 - AC-M1.7: Bàn phím ảo đúng ngón cho mọi phím chữ; highlight đúng Shift đối diện cho chữ hoa.
 - AC-M1.8: Đóng tab giữa chừng bài → tiến độ các bài **đã hoàn tất** được giữ; bài dở dang không làm hỏng dữ liệu.
+
+**Kết quả nghiệm thu M1 (2026-11-28)**
+
+| AC | Kết quả | Ghi chú |
+|---|---|---|
+| M1.1 | PASS | E2E: tạo hồ sơ → L0 → L1.1…L1.7 theo thứ tự; mỗi bài khoá đến khi bài trước qua; bản đồ ghi lý do khoá. Mở khoá kiểm thêm ở unit test |
+| M1.2 | PASS | Unit + E2E: sai không tiến con trỏ; vị trí tính dirty đúng 1 lần dù gõ sai 5 lần |
+| M1.3 | PASS | Unit trên số đếm nguyên (899/101 trượt, 900/100 qua, 27/30 qua); E2E: 9 lỗi/86 ký tự trượt, 8 lỗi qua |
+| M1.4 | PASS (mô phỏng) | Sự kiện `Process`/`Dead`/`isComposing`/keyCode 229 giả lập; **chưa thử với bộ gõ Telex/Unikey thật: NOT RUN** |
+| M1.5 | PASS (mô phỏng) | `modifierCapsLock` giả lập; **chưa thử với phím Caps Lock thật: NOT RUN** |
+| M1.6 | PASS | `preventDefault` cho Space, `'`, `/`, Tab, mũi tên, Backspace; Ctrl/Alt/Meta, F5, F11, F12 không bị chặn. Cuộn trang không đổi |
+| M1.7 | PASS một phần | Mọi phím trên màn hình đúng ngón, 8 màu khác nhau, phím kế tiếp + ngón sáng. Shift đối diện cho chữ hoa: **chỉ kiểm ở mức logic** (`targetFor`); chưa có bài chữ hoa nào để kiểm trên giao diện (Stage 2, M3) |
+| M1.8 | PASS | Tải lại giữa bài: bài đã xong còn nguyên, bài dở không thành lần thử; thoát bằng hộp thoại lưu một phiên `quit` |
+
+Kiểm tay đã làm: ảnh chụp bản đồ, intro, màn gõ 1280×720, kết quả, L0, chế độ "mẫu ngón tay", tiếng Việt. **Chưa làm:** thử với một trẻ 10–12 tuổi (rủi ro R2: nhìn xuống phím; R5: độ khó), Firefox/Safari, bộ gõ tiếng Việt thật.
+
+**Việc mở sau M1:** (1) duyệt tay danh sách từ hàng cơ sở (cổng nội dung ở M3); (2) nhãn ngón `L5…R5` / `T5…P5` trên phím là nháp, cần xem trẻ có hiểu không; (3) khuyến nghị cho một trẻ thử M1 trước khi làm M2 để chỉnh độ dài bài và lời hướng dẫn.
 
 ---
 
@@ -288,6 +305,18 @@ Báo cáo theo mẫu cũ khi xong.
 | 2026-11-28 | Dời lắng nghe sự kiện `storage` giữa nhiều tab sang M5 | Chủ sản phẩm |
 | 2026-11-28 | Chấp nhận tạm chuỗi tiếng Việt nháp và `app.title` tạm; tên chính thức quyết định sau | Chủ sản phẩm |
 | 2026-11-28 | Xác nhận spec nằm trong `docs/` | Chủ sản phẩm |
+| 2026-11-28 | Phím cách gửi như sự kiện `char` (key `' '`), bỏ `Space` khỏi nhóm `control` trong ARCHITECTURE mục 5 | Claude. Drill phải gõ dấu cách |
+| 2026-11-28 | Engine được `import type` từ `storage/schema` (chỉ kiểu, không phụ thuộc lúc chạy) | Claude. ARCHITECTURE mục 3 cấm engine import storage; các kiểu `Profile`/`KeyStat` nằm ở schema |
+| 2026-11-28 | `activeMs` của bài học = tổng (phím đầu → phím đúng cuối) của từng drill, không tính thời gian đọc giữa các drill | Claude, theo GAME_RULES mục 6. M4 xem lại khi tính mục tiêu hằng ngày |
+| 2026-11-28 | Thoát giữa bài (Esc/nút Thoát, có hộp xác nhận) lưu một phiên `quit`: cộng thời gian và thống kê phím, không tính là lần thử, không đổi tiến độ | Claude, theo GAME_RULES mục 12 |
+| 2026-11-28 | L0 không tạo `SessionSummary` (không có accuracy); chưa ghi `activity` theo ngày (để M4) | Claude |
+| 2026-11-28 | Bài ôn (L1.6, L1.7) không có phím mới nên không dùng drill kiểu A: L1.6 = B,B,C; L1.7 = C,C,C | Claude |
+| 2026-11-28 | Drill kiểu C chỉ bắt buộc phủ mọi phím trọng tâm khi bài có ≤ 3 phím; không từ nào chứa `;` nên L1.4 (và L1.1) rơi về kiểu B, đúng điều spec cho phép | Claude. Test bắt được lỗi L1.7 luôn rơi về B trước khi sửa |
+| 2026-11-28 | Danh sách từ hàng cơ sở bỏ `hag gasha slag gal jag jags fad sag` (còn 27 từ). Tạm thời, chủ sản phẩm duyệt tay ở M3 | Claude |
+| 2026-11-28 | Bảng màu ngón: Okabe-Ito, thứ tự chọn bằng tìm kiếm vét cạn (ΔE nhỏ nhất giữa ngón kề nhau = 33 dưới 4 loại thị lực). Cặp ngón không kề nhau vẫn có thể giống nhau với người mù màu nên có thêm nhãn ngón và mẫu tuỳ chọn | Claude. Test đọc `tokens.css` và kiểm lại mỗi lần chạy |
+| 2026-11-28 | Nhãn ngón trên phím: đánh số (`L5…R5`, vi `T5…P5`, ngón cái `1`); sơ đồ bàn tay hiện tên đầy đủ | Claude, nháp cần duyệt |
+| 2026-11-28 | WPM trên thanh HUD chỉ hiện sau ≥ 3 giây và ≥ 8 phím đúng; độ chính xác hiển thị làm tròn xuống (89,9% không hiện thành 90%) | Claude |
+| 2026-11-28 | Game và boss của Stage 1 có trong giáo trình với `playable: false`; bản đồ hiện "Sắp ra mắt" cho đến M2 | Claude |
 
 *(Claude Code bổ sung các quyết định mới vào bảng này, kèm người quyết định.)*
 

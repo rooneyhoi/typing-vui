@@ -1,0 +1,33 @@
+/*
+ * Finger colours (LEVELS.md section 1). The eight colours come from the Okabe-Ito colour-blind
+ * safe palette. The assignment was found by exhaustive search (8! orders) maximising the smallest
+ * colour difference between neighbouring fingers of the same hand, measured under normal vision
+ * and simulated protanopia, deuteranopia and tritanopia (CIE76 dE >= 33). tests/data/finger-colors
+ * re-checks this on every test run. Non-neighbouring fingers can still look alike to some
+ * colour-blind players, which is why keys also carry finger labels and optional patterns.
+ *
+ * `-ink` is the text colour for key labels on that background (contrast >= 4.5, also tested).
+ */
+:root {
+  --key-ink-dark: #0b1520;
+  --key-ink-light: #ffffff;
+
+  --finger-L-pinky: #e69f00;
+  --finger-L-pinky-ink: var(--key-ink-dark);
+  --finger-L-ring: #009e73;
+  --finger-L-ring-ink: var(--key-ink-dark);
+  --finger-L-middle: #f0e442;
+  --finger-L-middle-ink: var(--key-ink-dark);
+  --finger-L-index: #0072b2;
+  --finger-L-index-ink: var(--key-ink-light);
+  --finger-R-index: #56b4e9;
+  --finger-R-index-ink: var(--key-ink-dark);
+  --finger-R-middle: #999999;
+  --finger-R-middle-ink: var(--key-ink-dark);
+  --finger-R-ring: #d55e00;
+  --finger-R-ring-ink: var(--key-ink-dark);
+  --finger-R-pinky: #cc79a7;
+  --finger-R-pinky-ink: var(--key-ink-dark);
+  --finger-thumb: #dde3ea;
+  --finger-thumb-ink: var(--key-ink-dark);
+}

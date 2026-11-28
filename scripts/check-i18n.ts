@@ -93,8 +93,10 @@ for (const file of sourceFiles(join(root, 'src'))) {
   lines.forEach((line, index) => {
     if (line.includes('i18n-ignore')) return;
     if (VIETNAMESE.test(line)) errors.push(`${rel}:${index + 1}: Vietnamese text outside src/i18n`);
+    // Code inside ${...} of a template literal is not text a user can read.
+    const visible = line.replace(/\$\{[^}]*\}/g, '');
     for (const { name, pattern } of SUSPICIOUS) {
-      if (pattern.test(line)) errors.push(`${rel}:${index + 1}: ${name}: ${line.trim()}`);
+      if (pattern.test(visible)) errors.push(`${rel}:${index + 1}: ${name}: ${line.trim()}`);
     }
   });
 }

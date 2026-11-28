@@ -56,6 +56,11 @@ export function t(key: MessageKey, params?: Params): string {
   return fill(tables[current][key], params);
 }
 
+/** A string in a specific language, whatever the interface language is (for bilingual notices). */
+export function tIn(lang: Lang, key: MessageKey, params?: Params): string {
+  return fill(tables[lang][key], params);
+}
+
 /** English distinguishes 1 from the rest; Vietnamese has no plural (its two forms are equal). */
 export function pluralForm(lang: Lang, n: number): 'one' | 'other' {
   return lang === 'en' && n === 1 ? 'one' : 'other';
