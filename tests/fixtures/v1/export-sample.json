@@ -1,0 +1,190 @@
+{
+  "app": "typing-fun-game",
+  "format": "profile-export",
+  "schemaVersion": 1,
+  "appVersion": "0.1.0",
+  "exportedAt": "2026-12-05T08:30:00.000Z",
+  "profiles": [
+    {
+      "schemaVersion": 1,
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Swift Owl",
+      "avatarId": "owl",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-05T08:29:10.000Z",
+      "revision": 37,
+      "settings": {
+        "lang": "vi",
+        "soundOn": true,
+        "volume": 0.6,
+        "keyboardHint": "auto",
+        "dailyGoalMin": 5,
+        "assist": false,
+        "fontScale": "m",
+        "reducedMotion": false,
+        "fingerPatterns": false,
+        "layoutId": "qwerty-us"
+      },
+      "progress": {
+        "lesson0Done": true,
+        "units": {
+          "L1.1": {
+            "attempts": 2,
+            "passed": true,
+            "bestStars": 2,
+            "bestScore": 0,
+            "bestAccuracy": 0.96,
+            "bestWpm": 8.4,
+            "firstPassedAt": "2026-12-01T09:10:00.000Z",
+            "lastPlayedAt": "2026-12-02T09:10:00.000Z"
+          },
+          "L1.2": {
+            "attempts": 1,
+            "passed": false,
+            "bestStars": 0,
+            "bestScore": 0,
+            "bestAccuracy": 0.8,
+            "bestWpm": 6
+          }
+        }
+      },
+      "keyStats": {
+        "f": {
+          "n": 120,
+          "err": 6,
+          "ms": 54000,
+          "msN": 114
+        },
+        "j": {
+          "n": 90,
+          "err": 2,
+          "ms": 40000,
+          "msN": 88
+        }
+      },
+      "sessions": [
+        {
+          "id": "s0",
+          "at": "2026-12-01T10:00:00.000Z",
+          "localDate": "2026-12-01",
+          "mode": "lesson",
+          "unitId": "L1.1",
+          "score": 0,
+          "accuracy": 0.9,
+          "wpm": 10,
+          "maxCombo": 5,
+          "activeMs": 60000,
+          "result": "passed",
+          "stars": 1,
+          "hintMode": "full",
+          "assist": false,
+          "peeks": 0
+        },
+        {
+          "id": "s1",
+          "at": "2026-12-02T10:00:00.000Z",
+          "localDate": "2026-12-02",
+          "mode": "lesson",
+          "unitId": "L1.1",
+          "score": 100,
+          "accuracy": 0.9,
+          "wpm": 10,
+          "maxCombo": 5,
+          "activeMs": 60000,
+          "result": "passed",
+          "stars": 1,
+          "hintMode": "full",
+          "assist": false,
+          "peeks": 0
+        },
+        {
+          "id": "s2",
+          "at": "2026-12-03T10:00:00.000Z",
+          "localDate": "2026-12-03",
+          "mode": "lesson",
+          "unitId": "L1.1",
+          "score": 200,
+          "accuracy": 0.9,
+          "wpm": 10,
+          "maxCombo": 5,
+          "activeMs": 60000,
+          "result": "passed",
+          "stars": 1,
+          "hintMode": "full",
+          "assist": false,
+          "peeks": 0
+        }
+      ],
+      "records": {
+        "top": [
+          {
+            "unitId": "G1.1",
+            "score": 900,
+            "accuracy": 0.95,
+            "wpm": 12,
+            "at": "2026-12-03T10:00:00.000Z",
+            "localDate": "2026-12-03"
+          },
+          {
+            "unitId": "G1.1",
+            "score": 500,
+            "accuracy": 0.9,
+            "wpm": 10,
+            "at": "2026-12-02T10:00:00.000Z",
+            "localDate": "2026-12-02"
+          }
+        ],
+        "perUnit": {
+          "G1.1": {
+            "score": 900,
+            "accuracy": 0.95,
+            "wpm": 12,
+            "at": "2026-12-03T10:00:00.000Z"
+          }
+        },
+        "bestCombo": 31,
+        "bestWpm": 14.2,
+        "bestAccuracy": 0.97
+      },
+      "streak": {
+        "current": 4,
+        "best": 6,
+        "lastGoalDate": "2026-12-05",
+        "freezes": 1,
+        "freezeWeek": "2026-W49",
+        "frozenDates": [
+          "2026-12-03"
+        ]
+      },
+      "activity": {
+        "2026-12-05": {
+          "ms": 412000,
+          "sessions": 3,
+          "goalMet": true
+        }
+      },
+      "badges": {
+        "first_lesson": {
+          "at": "2026-12-01T09:10:00.000Z",
+          "localDate": "2026-12-01"
+        }
+      },
+      "totals": {
+        "points": 4210,
+        "activeMs": 2100000,
+        "sessions": 14,
+        "charsTyped": 3120,
+        "wordsTyped": 0,
+        "weakPracticeDone": 1,
+        "maxStageReached": 1
+      },
+      "backup": {
+        "lastExportAt": null,
+        "lastExportSessions": 0,
+        "lastExportStreak": 0,
+        "lastReminderDismissedAt": null
+      }
+    }
+  ],
+  "checksum": "cyrb53:1cbddbe4cf27c0"
+}
