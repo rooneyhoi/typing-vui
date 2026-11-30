@@ -128,7 +128,7 @@ Engine game sinh ra **target chuyển động** (vị trí, vận tốc, văn b�
 
 ```ts
 interface GameSkin {
-  id: 'rain';                 // sau này: 'balloons' | 'rocks'
+  id: 'rain' | 'fire';        // sau này: 'balloons' | 'rocks'
   direction: 'down' | 'up';   // MVP chỉ 'down'
   hazardLabel: string;        // i18n key: "water" / ...
   render(ctx: CanvasRenderingContext2D, snap: GameSnapshot, t: number): void;
@@ -136,7 +136,7 @@ interface GameSkin {
 }
 ```
 
-MVP: chỉ cài `rain`. Đừng trừu tượng hoá quá mức: chỉ giữ interface này và `direction` để khỏi phải viết lại engine khi thêm bong bóng/đá.
+MVP: cài `rain` và `fire` (khác nhau về bảng màu, hình giọt và cách vẽ mực nước; cùng một engine, `RainRenderer` nhận `theme`). Đừng trừu tượng hoá quá mức: chỉ giữ interface này và `direction` để khỏi phải viết lại engine khi thêm bong bóng/đá.
 
 ## 7. Thiết kế storage
 

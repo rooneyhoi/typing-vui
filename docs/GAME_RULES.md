@@ -9,6 +9,7 @@ Tất cả hằng số nằm trong `src/data/constants.ts` (một nơi duy nhấ
 - Toạ độ logic **1280 × 720**. Vùng sân chơi (playfield): `y ∈ [0, 400]`; bàn phím ảo ở dưới.
 - `GROUND_Y = 400` (mặt đất của ngôi nhà). `HOUSE_HEIGHT = 190` (mái nhà ở `y ≈ 210`).
 - `WATER_MAX_PX = 200`. Mặt nước: `surfaceY = GROUND_Y − (water / 100) × WATER_MAX_PX`.
+- **Ba giao diện (theme):** `rain` (giọt mưa, nước dâng), `fire` (quả cầu lửa, lửa dâng quanh nhà) và `storm` (giông bão, dùng cho boss: như mưa nhưng bầu trời tối và có chớp). Luật y hệt nhau; trong engine mức nguy hiểm vẫn gọi là `water`, theme chỉ đổi hình, màu, chữ. Game số 3 của Stage 1 là `fire`, bão B1 là `storm`.
 - Target spawn ở `y = −40`. Bán kính giọt `R = 36` (giọt chứa từ dài thì giãn thành "viên thuốc" ngang theo độ dài chữ, chiều rộng `= max(72, 28 × len + 28)`).
 - Target **chạm nước** khi `y + R ≥ surfaceY`.
 - Làn (lane): chia chiều rộng thành 8 làn × 160 px; spawn chọn ngẫu nhiên (seeded) một làn không có target nào đang ở `y < 120`; nếu mọi làn đều bận thì hoãn spawn 300 ms.
@@ -48,12 +49,14 @@ Tất cả hằng số nằm trong `src/data/constants.ts` (một nơi duy nhấ
 | Sự kiện | Điểm | Combo | Nước | Thống kê phím |
 |---|---|---|---|---|
 | Gõ đúng 1 ký tự | `+10 × mult(combo)` (mục 5) | `combo++` | — | xem mục 8 |
-| Pop một từ | cộng thêm `5 × len × mult(combo)` | — | `water = max(0, water − 1)` | — |
-| Pop 1 ký tự | — | — | `water = max(0, water − 1)` | — |
+| Pop một từ | cộng thêm `5 × len × mult(combo)` | — | `water = max(0, water − waterPerPop)` | — |
+| Pop 1 ký tự | — | — | `water = max(0, water − waterPerPop)` | — |
 | Gõ sai | `score = max(0, score − 5)` | `combo = 0` | — | lỗi ghi cho ký tự kỳ vọng |
 | Target chạm nước (miss) | — | `combo = 0` | `water += waterPerMiss` (theo level) | 1 lỗi cho ký tự kế tiếp chưa gõ |
 
 `waterPerMiss` mặc định: **10** cho target 1 ký tự, **14** cho target là từ/cụm (khai báo theo level trong LEVELS.md).
+
+**Nước rút khi gõ đúng (chủ sản phẩm yêu cầu 2026-11-30):** mỗi target gõ xong đẩy mực nước xuống `waterPerPop` (theo level: 2, 2, 3). Con số này đủ lớn để thấy mực nước tụt trên màn hình (2% = 4 px), nhưng luôn nhỏ hơn `waterPerMiss`: một giọt lọt bằng 3 đến 5 giọt gõ đúng. Hình vẽ mực nước đi theo mức thật với độ trễ ngắn (khoảng 0,14 s) nên nước dâng và rút êm, không nhảy.
 
 `water` luôn clamp vào `[0, 100]`. `maxWater` = mực nước cao nhất trong phiên.
 
@@ -81,6 +84,21 @@ final      = base + accBonus + waterBonus
 
 Khi ngập: `final = base` (không có bonus). Chỉ phiên **thắng** mới vào `records.top`; mọi phiên (kể cả ngập) vào `sessions`.
 
+### Điểm tốc độ (chủ sản phẩm yêu cầu 2026-11-30)
+
+Qua 3 game phải là việc của người **thạo phím**, không phải người **gõ nhanh hay nhìn nhanh**. Tốc độ chỉ được thưởng ở **5% điểm cao nhất (95 đến 100% điểm tối đa)**.
+
+```
+speedFactor(ms, len) = clamp01((slow(len) − ms) / (slow(len) − fast(len)))
+fast(len) = 700 + 220 × (len − 1)      // ms từ lúc giọt xuất hiện đến lúc gõ xong
+slow(len) = 1300 + 500 × (len − 1)
+speedBonus = Σ_mỗi giọt gõ xong ( speedPerChar × len × speedFactor )     // chỉ khi thắng
+maxScore   = điểm lý tưởng (combo không đứt, nước về 0, chính xác 100%) + speedPerChar × tổng số chữ
+scorePct   = floor(100 × final / maxScore)
+```
+
+`speedPerChar` được chọn để **speedBonus tối đa = 5% maxScore** (`speedPerChar = core × 0,05/0,95 / tổng chữ`, `core` = điểm lý tưởng chưa có điểm tốc độ). Hệ quả: người gõ **hoàn toàn chính xác nhưng không vội** đạt đúng khoảng **95%**; muốn 95 đến 100% phải phản ứng và gõ nhanh. Mốc "nhanh" là gõ xong một giọt 1 ký tự trong 0,7 s kể từ lúc nó hiện ra (với từ dài thì mỗi chữ thêm 0,22 s). Điểm này không ảnh hưởng điều kiện qua màn và sao. Màn tổng kết hiện `scorePct` và khen "Ngón tay tia chớp" khi đạt từ 95% trở lên. Kiểm bằng bot mô phỏng (`tests/engine/balance.test.ts`).
+
 ### Điểm bài học (Lesson)
 
 `lessonScore = 5 × cleanChars` (ký tự gõ đúng ngay lần đầu). Không có combo.
@@ -97,11 +115,12 @@ Khi ngập: `final = base` (không có bonus). Chỉ phiên **thắng** mới v�
 
 ### Game level (khi thắng)
 
-- ★ đã thắng (water < 100 và đủ quota)
+- **Điều kiện qua (chủ sản phẩm yêu cầu 2026-11-30):** thắng (water < 100 và đủ quota) **và** độ chính xác ≥ `passAccuracyPct` của level: **90% (G1.1), 80% (G1.2), 70% (G1.3)**. Thắng mà thấp hơn ngưỡng là `failed` ("Suýt rồi!"), 0 sao, không tính là qua, không vào kỷ lục. Game khó hơn thì ngưỡng thấp hơn, vì phải xử lý nhiều chữ hơn.
+- ★ đã qua (điều kiện trên)
 - ★★ nếu thêm `accuracy ≥ 0.90`
 - ★★★ nếu thêm `accuracy ≥ 0.95` và `maxWater ≤ 30`
 
-**Boss (bão):** để **qua** phải thắng và `accuracy ≥ 0.85`; nếu thắng nhưng accuracy thấp hơn → kết quả `failed`, thông điệp "Suýt rồi! Chính xác thêm chút nữa nhé." Sao tính như trên khi qua.
+**Boss (bão):** cùng cơ chế, với `passAccuracyPct = 85` (khai báo khi làm M3). Thông điệp khi `failed`: "Suýt rồi! Chính xác thêm chút nữa nhé." Sao tính như trên khi qua.
 
 ### Lesson
 
@@ -141,6 +160,8 @@ isWeak_c  = errRate_c ≥ threshold  OR  slowRatio_c ≥ 1.6
   - Ngược lại nếu `misses == 0` **và** `correct ≥ 4` **và** `correct/(correct+wrong) ≥ 0.95` → `s = min(sMax, s + 0.05)`
   - Còn lại giữ nguyên.
 - Tác dụng: `fallSpeed_eff = level.fallSpeed × s`; `spawnEveryMs_eff = level.spawnEveryMs / s`.
+- **Độ khó tăng dần trong màn (ramp, chủ sản phẩm yêu cầu 2026-11-30):** gọi `p = số giọt đã sinh / quota` (0 đến 1). Mỗi level khai báo `ramp = { fallMul, spawnMul, maxActiveEnd }` và các đại lượng đi theo đường thẳng từ giá trị đầu đến cuối màn: tốc độ rơi `fallSpeed × (1 + (fallMul − 1) × p)`, khoảng cách giữa hai giọt `spawnEveryMs × (1 + (spawnMul − 1) × p)`, số giọt cùng lúc `round(maxActive + (maxActiveEnd − maxActive) × p)` (không quá số ký tự đầu khác nhau). Tất cả còn nhân thêm với tốc độ thích ứng `s`. Càng về cuối giọt càng dày và nhanh.
+- **Đợt tăng tốc cuối màn (surge, chủ sản phẩm yêu cầu 2026-11-30):** khi `p ≥ 0,75` (đã sinh 75% số giọt; "70 đến 80%" của yêu cầu, chọn giữa) thì **tốc độ rơi ×2, nhịp sinh giọt ×2 (khoảng cách ÷ 2) và số giọt cùng lúc ×2** (không quá 8 và không quá số ký tự đầu khác nhau). Nhân thêm lên trên ramp và tốc độ thích ứng. Khai báo ở level: `surge = { at: 0,75; mul: 2 }`. Engine phát sự kiện `surge` đúng một lần, màn hình hiện "Nhanh lên!" khoảng 1,8 giây, và màn giới thiệu báo trước. Không phải điểm số mà là **tiến độ trong màn** quyết định, vì "qua bài" tính theo độ chính xác chứ không theo điểm.
 - **Boss:** không thích ứng. `s` cố định `1.0` (Assist: `0.85`) để bài kiểm tra công bằng.
 - Lưu `speedMulEnd` vào session.
 - Khi **Assist** bật, ghi `assist: true` vào session; Assist **không** giới hạn sao (không phạt), nhưng badge `storm_survivor` yêu cầu `assist == false`.
@@ -193,7 +214,7 @@ PRNG: `mulberry32(seed)`.
 
 **T4 — bonus cuối màn:** base 1000, accuracy 0.95, waterEnd 10 → accBonus **200**, waterBonus **180**, final **1380**. Accuracy 0.85 → accBonus 0. Accuracy 1.0 → accBonus 300 (với base 1000).
 
-**T5 — sao game:** (thắng, acc 0.96, maxWater 25) → 3★; (thắng, acc 0.96, maxWater 31) → 2★; (thắng, acc 0.89) → 1★; (ngập) → 0★. Boss thắng acc 0.84 → `failed`.
+**T5 — sao game:** (thắng, acc 0.96, maxWater 25) → 3★; (thắng, acc 0.96, maxWater 31) → 2★; (thắng, acc 0.89) → 1★; (ngập) → 0★. Level có ngưỡng 85 (bão): thắng acc 0.84 → `failed`, 0.85 → qua. Ngưỡng 90/80/70: 89/90, 79/80, 69/70 phần trăm là `failed`/qua. (Test dùng 96/4, 89/11… ký tự clean/dirty để tránh sai số số thực.)
 
 **T6 — accuracy:** 80 clean, 20 dirty → **0.80**. 0 mẫu → 1 (cờ "không đủ mẫu").
 
@@ -212,6 +233,8 @@ PRNG: `mulberry32(seed)`.
 **T11 — spawner tất định:** cùng `seed`, cùng cấu hình, cùng chuỗi `dt` → cùng chuỗi target (text, làn, thời điểm). Hai seed khác → chuỗi khác.
 
 **T12 — thắng/ngập:** `water` đạt 100 tại bất kỳ tick nào → trạng thái `flooded` ngay; không spawn thêm; sự kiện `flooded` phát đúng 1 lần.
+
+**T13 — điểm tốc độ:** `speedFactor(700,1)=1`, `(1000,1)=0,5`, `(1300,1)=0`; từ 4 chữ: `(1360,4)=1`, `(2800,4)=0`. Chạy hoàn hảo tức thì ⇒ `speedBonus / maxScore` nằm trong (4,5%; 5%]; chạy hoàn hảo nhưng chậm ⇒ `scorePct ≈ 95`. Ngập ⇒ `speedBonus = 0`.
 
 ## 14. Danh sách Badge
 

@@ -12,13 +12,14 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong. Mã tiêu chí nghiệm thu: `AC-Mx.
 |---|---|---|---|
 | **M0** | Nền móng chạy được từ `file://` | Mở `index.html`, tạo hồ sơ, đổi ngôn ngữ, xuất/nhập JSON | **Xong** (2026-11-28) |
 | **M1** | Chế độ Học: Stage 0–1 | Làm Lesson 0 và L1.1–L1.7 với bàn phím ảo màu ngón | **Xong** (2026-11-28) |
-| **M2** | Engine game Giọt Nước | Chơi G1.1 trọn vẹn: nước dâng, điểm, combo, tổng kết | Chưa bắt đầu |
+| **M2** | Engine game Giọt Nước | Chơi G1.1 trọn vẹn: nước dâng, điểm, combo, tổng kết | **Xong** (2026-11-30), chưa commit |
+| **M2_VI** | Gõ tiếng Việt (Telex): track V1–V5 | Gõ `việt`, `hòa`, `trường` đúng chuỗi phím Telex, hai cách đặt dấu thanh đều được | Chưa bắt đầu; **làm trước M3 và M4** |
 | **M3** | Nội dung Stage 1–3 + boss + mờ dần bàn phím | Chơi toàn bộ lộ trình MVP | Chưa bắt đầu |
 | **M4** | Giữ chân người chơi | Streak, badge, kỷ lục, heatmap, luyện phím yếu, nhắc sao lưu | Chưa bắt đầu |
 | **M5** | Hoàn thiện và phát hành | Âm thanh, a11y, device gate, ma trận trình duyệt, zip + README | Chưa bắt đầu |
 | **M6** | (sau MVP) Stage 4–5 | Từ dài, số, dấu câu, câu | Chưa bắt đầu |
 
-**Trạng thái hiện tại (2026-11-28):** M0 và M1 hoàn tất. Bộ kiểm tra sau milestone đều xanh: `test` (274 test, 16 file), `build` (`dist/index.html` 205 KB), `verify:file` (26 test Playwright trên Chromium: 11 của M0 + 15 của M1), `check:i18n` (222 key), `validate:words` (27 từ hàng cơ sở; blocklist và duyệt tay là M3), `lint`. **Chưa bắt đầu M2.** Nên cho một trẻ thử M1 trước (xem "Việc mở sau M1").
+**Trạng thái hiện tại (2026-11-30):** M0, M1 và M2 hoàn tất, kèm chỉnh sửa M2.1, M2.2 và bão B1 (M2.3) (chưa commit). Bộ kiểm tra sau M2 đều xanh: `test` (435 test, 26 file), `build` (`dist/index.html` 252 KB), `verify:file` (43 test Playwright trên Chromium: 11 của M0 + 15 của M1 + 17 của M2), `check:i18n` (278 key), `validate:words` (27 từ hàng cơ sở; blocklist và duyệt tay là M3), `lint`, `prettier --check`. **Chưa bắt đầu M3** (trừ bão B1 đã làm sớm). Lần chạy cuối của `verify:file` (43 test) là trước khi thêm bão; sau M2.3 chưa chạy lại. Chưa cho trẻ nào thử M1 hay M2; góp ý sau M1 nằm ở `docs/FEEDBACK.md`, chưa đưa vào kế hoạch (xem "Việc mở sau M2").
 
 ---
 
@@ -122,17 +123,17 @@ Kiểm tay đã làm: ảnh chụp bản đồ, intro, màn gõ 1280×720, kết
 
 **Phạm vi:** engine thuần, renderer canvas, game loop, HUD, tổng kết. Chỉ cần chơi được `G1.1` và `G1.2` trước.
 
-- [ ] `prng.ts` (mulberry32), `clock.ts`, `constants.ts`
-- [ ] `matcher.ts` (khớp/khoá target, hoa/thường), `scoring.ts`, `difficulty.ts`, `rain-game.ts` (state machine: pre → countdown → playing → paused → won/flooded)
-- [ ] Spawner (làn, tránh trùng ký tự đầu, jitter) tất định theo seed
-- [ ] `canvas-stage.ts`: scale 1280×720, HiDPI, rAF + fixed timestep, nội suy
-- [ ] `rain-renderer.ts` + `house.ts`: giọt nước, nước dâng, ngôi nhà đổi tâm trạng, tia nước khi vỡ, hạt có trần
-- [ ] HUD: điểm, combo, độ chính xác, mực nước %
-- [ ] Pre-level, Countdown, Pause (Esc/blur), Resume countdown
-- [ ] Summary (thắng/ngập), nút Chơi lại bằng Enter, 3 phím cần luyện
-- [ ] Ghi `SessionSummary` + `records.top` + sao + `progress`
-- [ ] Unit test đầy đủ T1–T5, T8, T9, T11, T12 (GAME_RULES.md mục 13)
-- [ ] Cơ chế Assist (Settings) + gợi ý Assist sau 2 lần ngập liên tiếp
+- [x] `prng.ts` (mulberry32, từ M1), `clock.ts` (`FixedStepper`: engine không đọc đồng hồ, thời gian = tổng bước), hằng số trong `data/constants.ts`
+- [x] `matcher.ts` (khớp/khoá target; so khớp ký tự chính xác nên chữ hoa gõ cho chữ thường vẫn là sai), `scoring.ts`, `difficulty.ts`, `rain-game.ts` (state machine: pre → countdown → playing → paused → won/flooded)
+- [x] `spawner.ts`: làn, tránh trùng ký tự đầu và 3 giọt gần nhất, jitter, tất định theo seed
+- [x] `canvas-stage.ts`: HiDPI (trần 2), rAF + fixed timestep 60 Hz, nội suy bằng `alpha` _(canvas logic 1280×430 chứ không phải 1280×720: bàn phím và HUD là DOM nằm trên/dưới canvas, xem Decisions log)_
+- [x] `rain-renderer.ts` + `house.ts` + `particles.ts`: giọt nước, nước dâng, ngôi nhà đổi tâm trạng (vui/lo/sợ), tia nước khi vỡ và khi chạm nước, hạt có trần 60, nền tĩnh vẽ sẵn vào canvas phụ
+- [x] HUD: điểm, combo, độ chính xác, mực nước (số % và thanh), số giọt đã dùng, nút tạm dừng
+- [x] Pre-level (phím, mẹo, nút Bắt đầu bằng Enter/Space), Countdown 3-2-1, Pause (Esc, nút, mất focus/ẩn tab), Resume có countdown 3 giây
+- [x] Summary (thắng/ngập/"suýt rồi" cho bão), Enter chơi lại ngay, 3 phím cần luyện khi ngập, "Kỷ lục mới!"
+- [x] Ghi `SessionSummary` + `records.top` + `records.perUnit` + sao + `progress` + `totals` + `keyStats` (`recordGameSession`); thoát giữa chừng lưu phiên `quit`
+- [x] Unit test T1–T5, T8, T9, T11, T12 (GAME_RULES.md mục 13) và test mở rộng cho engine, ghi tiến độ, dữ liệu level
+- [x] Cơ chế Assist: ô chọn "Chế độ dễ hơn" ở pre-level (lưu vào `settings.assist`) + gợi ý bật sau 2 lần ngập liên tiếp ở cùng level _(màn Settings đầy đủ chưa có trong milestone nào, xem "Việc mở sau M2")_
 
 **Nghiệm thu**
 - AC-M2.1: Tất cả test vector T1–T5, T8, T9, T11, T12 xanh.
@@ -144,7 +145,116 @@ Kiểm tay đã làm: ảnh chụp bản đồ, intro, màn gõ 1280×720, kết
 - AC-M2.7: Gõ lúc không có target nào → không tính lỗi, không trừ điểm.
 - AC-M2.8: Không rò bộ nhớ rõ rệt: chơi liên tục 10 màn, heap ổn định (kiểm tay bằng DevTools).
 
+**Kết quả nghiệm thu M2 (2026-11-30)**
+
+| AC | Kết quả | Ghi chú |
+|---|---|---|
+| M2.1 | PASS | T1 (130 điểm, cả qua engine), T2, T3, T4 (1380), T5 (3★/2★/1★/0★, bão 0,84 → `failed`), T8 (1,05 / 0,97 / 0,97 / 0,89, trần/sàn, Assist, bão), T9 (khoá "the", `c` là sai; spawner không tạo trùng ký tự đầu), T11, T12 (ngập đúng 1 lần). `tests/engine/*.test.ts` |
+| M2.2 | PASS (Chromium, `file://`) | E2E `game.spec.ts`: Home → Pre-level → countdown → chơi trọn G1.1 (đồng hồ giả) → Summary 3★ → Enter chơi lại. Không lỗi console, không request mạng |
+| M2.3 | PASS | Test T11: cùng seed ⇒ cùng (chữ, làn, x, thời điểm); khác seed ⇒ khác |
+| M2.4 | PASS (mô phỏng blur) | Esc và sự kiện `blur` giả lập mở menu tạm dừng; 8 giây tạm dừng không đổi `activeMs` hay vị trí giọt; Tiếp tục → countdown 3 giây. **Chưa thử với việc đổi cửa sổ/tab thật: NOT RUN** |
+| M2.5 | PASS (chỉ để tham khảo) | Chromium headless trên máy phát triển: 60,1 FPS; throttle CPU 4× qua CDP: 60,2 FPS. **Chưa đo trên Chromebook hay DevTools Performance: NOT RUN.** Chromium headless khoá rAF ở 60 Hz nên con số này chỉ cho biết khung hình rẻ hơn 16 ms |
+| M2.6 | PASS | Tiêu đề "Splash! The house got wet.", "giữ nhà an toàn được 29 s", 3 phím cần luyện, nút Chơi lại được focus, Enter chơi lại. Sau 2 lần ngập liên tiếp: gợi ý bật chế độ dễ hơn, bật xong `settings.assist = true` |
+| M2.7 | PASS | Unit (`handleKey` trả `ignored`, 0 lỗi, 0 trừ điểm) và E2E (gõ `asd` trước giọt đầu: chính xác 100%, điểm 0) |
+| M2.8 | PASS (xấp xỉ tự động) | Heap sau GC: 2,37 MB sau màn 1, 2,68 MB sau màn 10. **Kiểm tay bằng DevTools chưa làm: NOT RUN** |
+
+Kiểm tay đã làm: xem ảnh chụp màn Pre-level, đang chơi, nước 50% (nhà "lo"), ngập (nhà "sợ"), Summary ngập. **Chưa làm:** thử với trẻ 10–12 tuổi (độ khó G1.1/G1.2, tốc độ rơi 55–65 px/s), Firefox/Safari, âm thanh (M5), nhìn lại bản dịch tiếng Việt của màn game.
+
+**Việc mở sau M2:**
+1. Màn **Settings** (SPEC mục 5.8) chưa nằm trong checklist của milestone nào. Hiện chỉ có `assist` bật được ở pre-level và sau 2 lần ngập; các cài đặt khác (âm thanh, gợi ý bàn phím, mục tiêu hằng ngày, cỡ chữ, giảm chuyển động, mẫu ngón tay, bố cục) chưa có giao diện. Cần quyết định milestone nào làm.
+2. Trọng số phím yếu khi sinh giọt (GAME_RULES mục 11, ×2,5) chưa làm vì cần dữ liệu phím yếu của M4.
+3. Góp ý sau M1 trong `docs/FEEDBACK.md` chưa đưa vào kế hoạch (xem phần dưới).
+4. (Đã xử lý ở M2.1) Giọt dạng từ ("viên thuốc") nay được G1.3 dùng, với danh sách từ hàng cơ sở tạm thời; danh sách từ đầy đủ, blocklist và duyệt tay vẫn là cổng của M3.
+
+### M2.1 — Chỉnh sau khi chủ sản phẩm chơi thử (2026-11-30)
+
+Yêu cầu của chủ sản phẩm sau khi chơi G1.1 và G1.2. Luật mới đã ghi vào `GAME_RULES.md` (mục 4, 5, 7, 10, T5, T13), `LEVELS.md` (mục 2, 5), `SPEC.md` (mục 3, 5.3) và `ARCHITECTURE.md` (mục 6).
+
+- [x] **Nước rút khi gõ đúng:** mỗi giọt gõ xong đẩy mực nước xuống `waterPerPop` (2, 2, 3 tuỳ game; trước đây cố định 1%, không thấy được). Hình vẽ mực nước/lửa đi theo mức thật với độ trễ 0,14 s nên dâng và rút êm
+- [x] **Nhiều chữ hơn, càng về cuối càng khó** (con số cập nhật ở M2.2): quota 40 / 60 / 30 từ (≈ 40, 60, 112 chữ); mỗi level có `ramp` (rơi nhanh hơn, giọt dày hơn, nhiều giọt cùng lúc hơn khi gần hết màn). Game sau nhiều chữ hơn và dày hơn ở cuối màn so với game trước
+- [x] **Điều kiện qua theo game:** thắng và chính xác ≥ 90% (G1.1), 80% (G1.2), 70% (G1.3). Thắng mà thấp hơn là "Suýt rồi!" (`failed`, 0 sao, chưa qua). Bão sẽ dùng 85% khi làm M3
+- [x] **G1.3 là game lửa:** quả cầu lửa mang từ ngắn (từ hàng cơ sở), lửa dâng quanh nhà (thân lửa trong suốt, ngọn lửa nhiều lớp nhấp nháy), "cháy nhà" khi đầy; chữ và màu riêng cho game lửa; biểu tượng 🔥 trên bản đồ
+- [x] **Chỉ 5% điểm cao nhất cần gõ nhanh:** điểm tốc độ (tối đa 5% điểm tối đa) và `scorePct` trên màn tổng kết; "Ngón tay tia chớp" từ 95%. Qua màn và sao không phụ thuộc tốc độ
+- [x] **Kiểm bằng người chơi mô phỏng** (`tests/engine/bots.ts`, `balance.test.ts`, 6 seed mỗi người): người thạo phím (24 từ/phút) qua cả 3 game và không chạm 95%; người chính xác tuyệt đối nhưng chậm (18 từ/phút) qua cả 3 game, tối đa khoảng 95%; người cực nhanh qua cả 3 và đạt ≥ 98%; người mới tập không qua được G1.3, và G1.1/G1.2 hầu như không qua
+- [x] Test: 413 unit (thêm nước rút, ramp, điểm tốc độ, ngưỡng qua bài, dữ liệu level, bot) và 41 E2E (thêm G1.3 lửa, nước rút, "suýt rồi", tia chớp, cháy nhà)
+
+**Con số thật từ bot** (trung bình 6 seed; "pass" = số lần qua trên 6; "%" = `scorePct`):
+
+| Game | Thạo phím (24 từ/phút) | Chính xác nhưng chậm (18 từ/phút) | Cực nhanh (70 từ/phút) | Mới tập |
+|---|---|---|---|---|
+| G1.1 (90%) | pass 6, 83% | pass 6, 95% | pass 6, 100% | pass 0, ngập 0 |
+| G1.2 (80%) | pass 6, 77% | pass 6, 92% | pass 6, 99% | pass 1 |
+| G1.3 (70%) | pass 6, 70% | pass 6, 53% (nước lên tới 67%) | pass 6, 100% | pass 0, ngập 6 |
+
+**Lưu ý trung thực:** số liệu trên là của bot, không phải trẻ thật. Mức "thạo phím", "chậm" và "mới tập" do tôi đặt (thời gian phản ứng, số phím mỗi giây, tỉ lệ gõ nhầm) và chưa kiểm với trẻ 10–12 tuổi (rủi ro R5). Các hằng số điều chỉnh nằm ở `curriculum.ts` (`ramp`, `quota`, `waterPerPop`, `passAccuracyPct`) và `SPEED_BONUS` trong `constants.ts`.
+
+### M2.2 — Gấp đôi số giọt và đợt tăng tốc ×2 (2026-11-30)
+
+Yêu cầu tiếp theo của chủ sản phẩm. Luật mới đã ghi vào `GAME_RULES.md` (mục 10), `LEVELS.md` (mục 5) và `SPEC.md` (mục 5.3). Các con số của M2.1 ở trên (quota 40/60/30, ramp, bảng bot) được thay bằng bảng này.
+
+- [x] **Gấp đôi số giọt/từ:** quota G1.1 40 → **80**, G1.2 60 → **120**, G1.3 30 → **60 từ** (≈ 80, 120, 224 chữ)
+- [x] **Đợt tăng tốc cuối màn:** khi đã sinh **75%** số giọt thì **tốc độ rơi ×2, nhịp giọt ×2 và số giọt cùng lúc ×2** (tối đa 8, và không quá số ký tự đầu khác nhau). Màn hình hiện "Nhanh lên!" 1,8 giây và màn giới thiệu báo trước
+- [x] Độ dốc dần (ramp) và giá trị khởi đầu được hạ nhẹ để sau khi nhân đôi vẫn vừa sức: G1.1 rơi 50 px/s, giọt cách 2,4 s; G1.2 55 px/s, 2,0 s; G1.3 40 px/s, 4,2 s; game lửa: lọt +8, gõ xong −5
+- [x] Test: 422 unit (thêm: đợt tăng tốc trong spawner và engine, giới hạn 8 giọt, dữ liệu level mới, bot) và 43 E2E (thêm: đợt tăng tốc đo tốc độ giọt đến trước/sau 75%, màn giới thiệu báo trước; các màn dài hơn nên timeout E2E nới lên 150 s)
+
+**Cách tôi hiểu yêu cầu.** "Đạt 70–80% số điểm để qua bài": qua bài tính theo độ chính xác chứ không theo điểm, nên tôi lấy **75% tiến độ trong màn** (chọn giữa 70 và 80). Nếu anh/chị muốn mốc khác hoặc tính theo điểm thật thì chỉ cần đổi `SURGE.at` (một dòng, `constants.ts`).
+
+**Con số thật từ bot** (6 seed mỗi ô; "pass" = số lần qua trên 6; "%" = `scorePct`):
+
+| Game | Thạo phím (24 từ/phút) | Chính xác nhưng chậm (18 từ/phút) | Cực nhanh (70 từ/phút) | Mới tập |
+|---|---|---|---|---|
+| G1.1 (90%) | pass 6, 80% điểm | pass 6, 77% | pass 6, 99% | pass 0 |
+| G1.2 (80%) | pass 6, 68% | pass 6, 62% | pass 6, 99% | pass 0 |
+| G1.3 (70%) | pass 6, 54% (nước tới ~70%) | pass 2, ngập 4 | pass 6, 100% | pass 0, ngập 6 |
+
+Thời gian một màn của người thạo phím: **2 phút 15 giây (G1.1), 2 phút 45 giây (G1.2), 3 phút (G1.3)**, dài hơn mục tiêu 1–3 phút của SPEC mục 2 vì số giọt đã gấp đôi.
+
+**Điều tôi thấy khi hiệu chỉnh, cần anh/chị biết:**
+- Nếu để đợt ×2 chồng lên độ dốc cũ, người thạo phím ngập G1.3 6/6 và người gõ chậm ngập G1.2. Khi tốc độ rơi gấp đôi một giọt chỉ sống khoảng 2,7 giây, trong khi người chơi cần ~1 giây mới nhận ra rồi mới gõ. Vì vậy tôi giảm độ dốc dần và giá trị khởi đầu.
+- **G1.3 (từ) đòi nhịp gõ đều khoảng 24 từ/phút trở lên** ở đoạn cuối. Người chính xác nhưng gõ chậm (18 từ/phút) qua G1.1 và G1.2 nhưng hầu như ngập ở G1.3. Đây là hệ quả của "nhân đôi" với từ dài: một từ cần ~3 giây gõ liên tục, còn đợt tăng tốc thả từ mới mỗi ~2 giây.
+- Chế độ dễ hơn (Assist) vẫn làm chậm cả đợt tăng tốc.
+
+Số liệu là của bot, chưa phải trẻ thật (rủi ro R5).
+
+### M2.3 — Bão B1, "Storm: the home row" (2026-11-30, làm sớm so với M3)
+
+- [x] **B1 chơi được:** mở khi cả 3 game G1.1 đến G1.3 đã qua (`playable: true`, dữ liệu trong `curriculum.ts`); nút "Tiếp theo" sau G1.3 dẫn thẳng vào bão
+- [x] **70% phím lẻ / 30% từ:** level mới có `wordShare`; Spawner chọn loại trước rồi chọn trong loại (vẫn không trùng ký tự đầu). Bộ chữ: 10 phím hàng cơ sở và 27 từ hàng cơ sở tạm thời
+- [x] **Không thích ứng:** tốc độ cố định 1,0 (Assist 0,85) để mọi người làm cùng một bài; cần chính xác ≥ 85% (`passAccuracyPct`); quả từ lọt +12, phím lẻ lọt +10, gõ xong −3; có cả đợt tăng tốc ×2 ở 75%; 100 giọt
+- [x] **Giao diện giông bão:** theme `storm` (bầu trời tối, mây đen, mưa nặng hơn, chớp thỉnh thoảng; tắt khi giảm chuyển động), chuỗi EN/VI cho màn giới thiệu, tổng kết thắng
+- [x] Hiệu chỉnh bằng bot (6 seed): thạo phím qua 6/6 (nước lên ~44%), chính xác nhưng chậm qua 5/6, cực nhanh qua 6/6 (≥ 98% điểm), mới tập ngập 6/6; một màn ≈ 3 phút 15 giây
+- [x] Test: bộ unit 435 qua (thêm: dữ liệu bão, trộn phím/từ, bot cho bão, mở khoá), `tsc`, lint và `check:i18n` (278 key) sạch. **E2E không chạy lần này** theo yêu cầu, và chưa có E2E riêng cho bão; hai file `lessons.spec.ts`, `game.spec.ts` chưa kiểm lại sau thay đổi này. Chưa xem ảnh chụp giao diện bão/chớp (**NOT RUN**)
+
+Lưu ý: bão có ít chữ hơn G1.3 (≈ 180 so với ≈ 224) vì 70% giọt chỉ là một phím; nếu muốn bão luôn nhiều chữ nhất thì tăng `quota`, đổi lại màn dài hơn 3 phút 15 giây.
+
 ---
+
+## M2_VI — Gõ tiếng Việt (Telex), làm trước M3 và M4
+
+**Quyết định (chủ sản phẩm, 2026-11-30):** làm tính năng gõ tiếng Việt như một milestone tên M2_VI, **trước M3 và M4**; chỉ Telex; đối tượng là trẻ Việt từ 11 tuổi, **giữ nguyên phần tiếng Anh** để tập gõ phím chuẩn; đặt dấu kiểu mới (`hòa`); chấp nhận **hai cách gõ** mỗi âm tiết (dấu ở cuối âm tiết hoặc ngay sau cụm nguyên âm). Thiết kế, quy mô từ vựng và rủi ro: `docs/VIETNAMESE_TYPING_PLAN.md`. Chưa làm gì trong code. Ước lượng thô (chưa đo đạc): 3 đến 4 tuần làm việc, chưa kể thời gian duyệt từ.
+
+**Phạm vi:** bộ ghép dấu Telex thuần, mục tiêu có nhiều cách gõ, nhận ra bộ gõ đang bật, bộ từ chọn lọc, track bài học và game tiếng Việt. Không làm VNI, không làm gõ tự do.
+
+- [ ] **V0 — thử bộ gõ trên máy thật:** một trang HTML một file (`tools/`, không nằm trong bản build) ghi `key`, `code`, `isComposing`, `keyCode` khi gõ; thử Chrome/Edge với Unikey (tắt/bật), bàn phím Telex của Windows (tắt/bật), macOS, ChromeOS nếu có; ghi bảng kết quả vào tài liệu đề xuất
+- [ ] **Nhận ra bộ gõ đang bật** (mục 3b của tài liệu đề xuất): phím có `key` là chữ cái ngoài ASCII khi bài chỉ cần phím ASCII, `Process`/229/`isComposing`; không phạt các phím đó; banner song ngữ giữ đến khi trẻ gõ vài phím ASCII liền nhau. Áp dụng cả cho bài tiếng Anh hiện có
+- [ ] **`src/engine/vietnamese.ts`:** `composeTelex` (hiển thị), `telexVariants(âm tiết)` (2 cách gõ phổ biến), đặt dấu kiểu mới; test vector
+- [ ] **Mục tiêu có nhiều cách gõ** trong drill, lesson và game: chấm phím theo tiền tố của danh sách cách gõ; hiển thị chữ đích có dấu và phần đã ghép; engine game đổi cách so khớp, giữ nguyên phần còn lại
+- [ ] **Bộ từ tiếng Việt chọn lọc** (khoảng 300 đến 400 mục), blocklist tiếng Việt, `validate:words` có **bảng phủ các kiểu gõ**; **cổng duyệt tay bởi người bản ngữ**
+- [ ] **Track V1–V5** (mũ `â ê ô`, móc `ă ơ ư đ`, 5 dấu thanh, âm tiết hai chữ và vần khó, câu ngắn): bài học 3 drill qua ≥ 90%, game giọt mưa tiếng Việt, mở khoá, mục "Tiếng Việt" trên bản đồ, hướng dẫn tay và ngón cho phím dấu `s f r x j`
+- [ ] i18n EN/VI cho màn mới; xuất/nhập hồ sơ có bài `V*`; xác nhận có cần tăng `SCHEMA_VERSION` hay không (nhiều khả năng không)
+
+**Nghiệm thu**
+- AC-V.1: Bảng V0 cho ít nhất Windows (Unikey tắt/bật, bàn phím Telex của Windows tắt/bật) và macOS; mỗi trường hợp ghi `key`, `code`, `isComposing`; xác nhận cách A chạy được khi tắt bộ gõ hệ điều hành.
+- AC-V.2: Với mọi từ trong bộ từ, ghép từng cách gõ trong `telexVariants` cho đúng chữ đó; test các ca khó `hòa`, `hóa`, `khỏe`, `thủy`, `quả`, `giữ`, `thuở`, `người`, `trường`, `tuyết`.
+- AC-V.3: Gõ "việt" bằng `vieetj` và bằng `vieejt` đều đúng, 0 lỗi; đổi cách giữa chừng trong cùng một âm tiết bị tính lỗi đúng một lần.
+- AC-V.4: Với mỗi chuỗi sự kiện ghi ở V0 (mô phỏng bằng test), banner hiện, 0 lỗi, 0 điểm trừ, banner không tắt khi chưa có phím ASCII liền nhau.
+- AC-V.5: Toàn bộ bài và game tiếng Anh không đổi: mọi test hiện có vẫn xanh.
+- AC-V.6: Bảng phủ xanh; chủ sản phẩm duyệt tay bộ từ và ghi vào Decisions log.
+- AC-V.7: Chơi hết track V1–V5 bằng bàn phím thật; tải lại giữ tiến độ; xuất rồi nhập hồ sơ giữ nguyên.
+- AC-V.8: Nếu có thể, 2 đến 3 trẻ 11 tuổi thử: hiểu cách gõ dấu mà không cần giải thích nhiều.
+
+---
+
 
 ## M3 — Nội dung Stage 1–3, Boss, mờ dần bàn phím
 
@@ -155,7 +265,7 @@ Kiểm tay đã làm: ảnh chụp bản đồ, intro, màn gõ 1280×720, kết
 - [ ] Target dạng từ (khoá target, `typedCount`, đổi màu chữ đã gõ), giọt dạng "viên thuốc"
 - [ ] Danh sách từ `WORDS_3/4/5/NAMES` + từ hàng cơ sở + `blocklist.ts` + script `validate:words`
 - [ ] **Cổng kiểm duyệt nội dung:** xuất toàn bộ danh sách từ ra một file để chủ sản phẩm duyệt tay trước khi sang M4
-- [ ] Boss (bão) cho Stage 1–3 (không thích ứng, quy tắc qua ≥ 85%)
+- [ ] Boss (bão) cho Stage 1–3 (không thích ứng, quy tắc qua ≥ 85%) _(B1 của Stage 1 đã làm ở M2.3; còn B2, B3)_
 - [ ] Bàn phím ảo mờ dần theo Stage (SPEC mục 6) + cài đặt Gợi ý (Tự động/Luôn hiện/Luôn ẩn) + ghi `hintMode`
 - [ ] Gợi ý phím sau 3–4 giây kẹt (Stage 3–4)
 - [ ] Màn Home thành **bản đồ hành trình** đầy đủ: trạng thái khoá/mở/sao, boss là đám mây
@@ -317,8 +427,59 @@ Báo cáo theo mẫu cũ khi xong.
 | 2026-11-28 | Nhãn ngón trên phím: đánh số (`L5…R5`, vi `T5…P5`, ngón cái `1`); sơ đồ bàn tay hiện tên đầy đủ | Claude, nháp cần duyệt |
 | 2026-11-28 | WPM trên thanh HUD chỉ hiện sau ≥ 3 giây và ≥ 8 phím đúng; độ chính xác hiển thị làm tròn xuống (89,9% không hiện thành 90%) | Claude |
 | 2026-11-28 | Game và boss của Stage 1 có trong giáo trình với `playable: false`; bản đồ hiện "Sắp ra mắt" cho đến M2 | Claude |
+| 2026-11-30 | Các dấu tick đầu M2 (engine, renderer, HUD) có trong PLAN.md nhưng không có code nào trên đĩa; M2 được làm lại từ đầu và chỉ tick sau khi chạy test | Claude |
+| 2026-11-30 | `clock.ts` chứa `FixedStepper` (bộ cộng dồn bước 1/60 s, trần 5 bước/khung); không có interface `Clock` riêng vì thời gian của engine là tổng các `dt` được đưa vào | Claude |
+| 2026-11-30 | Thêm `src/engine/spawner.ts` (ARCHITECTURE mục 2 không liệt kê) để test T9/T11 độc lập với state machine | Claude |
+| 2026-11-30 | Engine phát sự kiện qua một callback `onEvent` thay vì đọc từ snapshot; `snapshot()` trả về cùng một đối tượng được làm mới tại chỗ, `drops` là mảng sống (pool 8 giọt tái sử dụng) | Claude, lệch nhẹ ARCHITECTURE mục 4 vì dễ test T12 "phát đúng 1 lần" |
+| 2026-11-30 | Canvas logic 1280×430 (sân chơi 0–400 cộng dải cỏ) chứ không phải 1280×720; HUD và bàn phím là DOM trên/dưới, chiều rộng cột game theo chiều cao cửa sổ để không phải cuộn (kiểm ở 1366×650) | Claude, lệch ARCHITECTURE mục 10 |
+| 2026-11-30 | Matcher so khớp ký tự chính xác ở mọi level; cờ `caseSensitive` của level chỉ nói pool có được chứa chữ hoa hay không (M3 dùng khi dựng pool). Kết quả đúng với GAME_RULES mục 3.1 | Claude |
+| 2026-11-30 | Điểm từ dùng combo trước phím cuối: `5 × độ dài × mult(combo trước phím)`, cùng hệ số với điểm ký tự cuối | Claude, GAME_RULES mục 4 không nói rõ trước hay sau khi tăng combo |
+| 2026-11-30 | Sao và đạt bão tính bằng số nguyên clean/dirty (T5 viết thành 96/4, 89/11, 84/16), tránh sai số số thực ở biên | Claude |
+| 2026-11-30 | Sai do Caps Lock vẫn đánh dấu 1 ký tự dirty, nhưng chỉ trừ điểm, reset combo và tính lần gõ sai tối đa 1 lần/giây (như bài học) | Claude, theo SPEC mục 9 |
+| 2026-11-30 | Tốc độ rơi áp dụng chung cho mọi giọt theo `speedMul` hiện tại (không cố định theo lúc sinh), đúng câu "vy như nhau cho mọi target trong cùng thời điểm" | Claude |
+| 2026-11-30 | Chỉ phiên `passed` mới vào `records.top`/`perUnit`; ngập vẫn cộng điểm và `attempts` nhưng không vào danh sách. WPM của game lưu trong phiên và `bestWpm` của level nhưng không bao giờ vào `records.bestWpm` | Claude, theo GAME_RULES mục 5, 6 |
+| 2026-11-30 | Assist: ô chọn ở pre-level và gợi ý sau 2 lần ngập liên tiếp (đếm từ `sessions` đã lưu, bỏ qua phiên `quit`) là toàn bộ giao diện cho tới khi có màn Settings | Claude, cần chủ sản phẩm quyết định milestone cho Settings |
+| 2026-11-30 | Giữ phím Enter/Space/Esc trên Summary bị bỏ qua 0,5 giây đầu, để một phím gõ dở của game không chơi lại hay thoát nhầm | Claude |
+| 2026-11-30 | Vùng chơi phơi `data-phase`, `data-drops`, `data-active` cho E2E (chữ vẽ trên canvas nên test không đọc được); E2E dùng `page.clock` để chạy màn 70 giây trong vài giây | Claude |
+| 2026-11-30 | Cập nhật test M1 vốn khẳng định "game chưa chơi được" (`unlock.test.ts`, `lessons.spec.ts`) cho khớp M2: G1.1 và G1.2 chơi được, G1.3 và B1 vẫn "Sắp ra mắt" | Claude |
+| 2026-11-30 | Gõ đúng làm nước rút theo `waterPerPop` của level (2, 2, 3) thay vì 1% cố định | Chủ sản phẩm (yêu cầu), Claude (số cụ thể) |
+| 2026-11-30 | Mỗi level có ramp theo tiến độ sinh giọt: nhanh hơn, dày hơn, nhiều giọt cùng lúc hơn về cuối màn. Quota G1.1/G1.2/G1.3 = 40/60/30 từ | Chủ sản phẩm (yêu cầu), Claude (số cụ thể, hiệu chỉnh bằng bot) |
+| 2026-11-30 | Qua game khi thắng và chính xác ≥ 90% / 80% / 70% (G1.1/G1.2/G1.3); thắng mà thấp hơn là `failed`, 0 sao. Quy tắc bão 85% trước đây thành `passAccuracyPct` của từng level | Chủ sản phẩm |
+| 2026-11-30 | G1.3 là game lửa (theme `fire`): cầu lửa mang từ, lửa dâng quanh nhà, cháy nhà khi đầy. Engine vẫn gọi mức nguy hiểm là `water` (đổi tên sẽ phải đổi schema `maxWater`) | Chủ sản phẩm (yêu cầu), Claude (cách vẽ) |
+| 2026-11-30 | Điểm tốc độ chiếm tối đa 5% điểm tối đa; chạy hoàn hảo nhưng chậm ≈ 95%. Không ảnh hưởng qua màn hay sao. "Nhanh" = gõ xong giọt 1 ký tự trong 0,7 s kể từ lúc hiện ra, "chậm" ≥ 1,3 s | Chủ sản phẩm (nguyên tắc 5%), Claude (cách đo và hằng số) |
+| 2026-11-30 | Sao giữ nguyên (★ qua, ★★ chính xác ≥ 90%, ★★★ ≥ 95% và nước tối đa ≤ 30%). Hệ quả: G1.1 (qua ở 90%) luôn được ít nhất 2★. Có thể đổi sao theo `scorePct` nếu chủ sản phẩm muốn | Claude, cần xác nhận |
+| 2026-11-30 | Mở khoá bão (M3) theo "mọi game đã **qua**" thay cho "≥ 1★" (tương đương, vì chỉ game qua mới có sao) | Claude |
+| 2026-11-30 | G1.3 dùng danh sách từ hàng cơ sở tạm thời (27 từ) cho tới khi chủ sản phẩm duyệt ở M3 | Claude |
+| 2026-11-30 | Gấp đôi số giọt/từ mỗi game (80, 120, 60 từ) | Chủ sản phẩm |
+| 2026-11-30 | Đợt tăng tốc ×2 (tốc độ rơi, nhịp giọt, số giọt cùng lúc) khi đã sinh 75% số giọt. Mốc là tiến độ trong màn, không phải điểm, vì qua bài tính theo độ chính xác; 75% là giữa "70–80%" | Chủ sản phẩm (yêu cầu), Claude (cách hiểu và mốc) |
+| 2026-11-30 | Hạ giá trị khởi đầu và độ dốc dần của các level, và game lửa dễ rút hơn (lọt +8, gõ xong −5), để sau khi nhân đôi người thạo phím vẫn qua được; hiệu chỉnh bằng bot | Claude, cần chủ sản phẩm chơi thử |
+| 2026-11-30 | Giới hạn 8 giọt cùng lúc (bằng số làn và số đối tượng trong pool) áp dụng cho cả đợt tăng tốc | Claude |
+| 2026-11-30 | G1.3 đòi nhịp gõ đều (khoảng 24 từ/phút) ở đoạn cuối; người gõ 18 từ/phút hầu như không qua G1.3 | Claude, nêu để chủ sản phẩm quyết định có nới không |
+| 2026-11-30 | Làm bão B1 ngay (thuộc M3 trong kế hoạch), theo yêu cầu của chủ sản phẩm; dữ liệu bão dùng danh sách từ hàng cơ sở tạm thời | Chủ sản phẩm (yêu cầu), Claude |
+| 2026-11-30 | Bão: theme `storm`, trộn 70% phím / 30% từ qua `wordShare`, tốc độ không thích ứng, qua khi chính xác ≥ 85%, 100 giọt, có đợt tăng tốc ×2 | Claude (theo LEVELS mục 5 và các yêu cầu trước) |
+| 2026-11-30 | Gõ tiếng Việt, nếu làm, **chỉ hỗ trợ Telex**; bỏ VNI vì lỗi thời và không còn phổ biến trên macOS/Windows hiện nay. Đề xuất đã cập nhật, chủ sản phẩm sẽ cân nhắc có làm hay không | Chủ sản phẩm |
+| 2026-11-30 | Gõ tiếng Việt thành milestone **M2_VI, làm trước M3 và M4**; chấp nhận hai cách gõ mỗi âm tiết (dấu ở cuối hoặc ngay sau cụm nguyên âm); đặt dấu kiểu mới (`hòa`) | Chủ sản phẩm |
+| 2026-11-30 | Gõ tiếng Việt: đối tượng là trẻ Việt từ 11 tuổi tập gõ tiếng Việt, **giữ phần tiếng Anh** để tập gõ phím chuẩn; đặt dấu kiểu mới (`hòa`) | Chủ sản phẩm |
+| 2026-11-30 | Soạn đề xuất gõ tiếng Việt ở `docs/VIETNAMESE_TYPING_PLAN.md` (chưa làm gì trong code), chọn việc này thay vì làm hàng phím khác vì hàng trên/dưới là cả Stage 2 của M3 | Claude, chờ chủ sản phẩm quyết định |
 
 *(Claude Code bổ sung các quyết định mới vào bảng này, kèm người quyết định.)*
+
+---
+
+## Góp ý sau M1 (chờ quyết định, chưa làm)
+
+Nguồn: `docs/FEEDBACK.md`. Chủ sản phẩm yêu cầu quay lại sau khi xong M2. Nhiều mục vượt phạm vi SPEC mục 3 (CLAUDE.md luật 12), nên cần quyết định từng mục trước khi làm; nhóm ngay dưới chỉ là gợi ý.
+
+| # | Góp ý | Chạm tới | Ghi chú |
+|---|---|---|---|
+| 1 | Bài làm quen cần gõ lặp 5–6 lần | `curriculum.ts`, L0, `drill` | Có thể là sửa nội dung (thêm drill/lượt lặp), nhỏ |
+| 2 | Qua bài khi lỗi < 20%, vẫn có sao, cho nâng hạng | `LESSON.passPct` (hiện 90%) | Đổi SPEC mục 5.2 và GAME_RULES mục 7: ngưỡng qua bài sẽ là 80%, sao giữ 90/95/98 |
+| 3 | Trình độ tương đương mức nào trên thế giới, đai/đẳng | mới | Không có trong SPEC; cần thang WPM/accuracy và nguồn tham chiếu |
+| 4 | Thêm bài luyện mỗi bài học; thử thách đếm ngược sau 80% bài | `curriculum`, `lesson` | Đổi cấu trúc "3 drill mỗi bài" của LEVELS mục 3 |
+| 5 | Điểm tích luỹ hiện ở profile; gõ sai trừ điểm trong bài học | `Totals.points`, `lessonScore` | Bài học hiện `5 × clean`, không có trừ điểm (GAME_RULES mục 5) |
+| 6 | Ký tự drill là ngẫu nhiên hay lặp mẫu có sẵn? | trả lời | Mỗi lần làm bài có seed mới (`Date.now()` + `Math.random` ở tầng app) nên chữ khác nhau giữa các lần. Kiểu A: mẫu lặp/xen kẽ/đối xứng của phím mới; kiểu B: token 2–4 ký tự ngẫu nhiên từ phím mới và đã học; kiểu C: từ thật chọn ngẫu nhiên (cùng seed ⇒ cùng bài, dùng để test) |
+
+FAQ: khi deploy chỉ cần một file `dist/index.html` (luật cứng 1; font, CSS, JS đều nhúng). Dữ liệu người chơi nằm ở `localStorage` của trình duyệt, nên cần giữ cùng thư mục/trình duyệt hoặc dùng Sao lưu.
 
 ---
 
@@ -329,7 +490,7 @@ Báo cáo theo mẫu cũ khi xong.
 - Mã chia sẻ ngắn (chuỗi nén) thay vì file để chuyển hồ sơ giữa máy
 - Sync bằng File System Access API (Chrome/Edge) vào thư mục Drive/OneDrive đã đồng bộ
 - Theme bong bóng bay lên, đá rơi; âm nhạc nền
-- Bố cục QWERTZ/AZERTY; gõ tiếng Việt (Telex) cho Phase 2
+- Bố cục QWERTZ/AZERTY; (gõ tiếng Việt đã chuyển thành milestone M2_VI, xem phía trên)
 - Hiển thị nghĩa tiếng Việt của từ sau khi gõ
 - Chế độ lớp học (giáo viên), leaderboard thật khi có backend
 - Font thân thiện cho người khó đọc (dyslexia)

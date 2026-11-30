@@ -1,6 +1,7 @@
 import type { App } from '../app';
 import { localDateString } from '../dates';
 import { h } from '../dom';
+import { openUnit } from '../open-unit';
 import { screenContainer, type Route } from '../screen-manager';
 import { openModal, type ModalHandle } from '../components/modal';
 import { createHandDiagram, type HandDiagram } from '../components/hand-diagram';
@@ -518,9 +519,7 @@ class LessonController {
               class: 'btn btn-primary',
               'data-primary': '',
               onclick: () => {
-                if (next.kind === 'lesson' || next.kind === 'lesson0') {
-                  this.app.nav.go({ name: 'lesson', id: next.id });
-                } else this.leaveToMap();
+                openUnit(this.app, next);
               },
             },
             t('result.next', { unit: t(`unit.${next.id}.name` as const) }),

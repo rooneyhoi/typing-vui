@@ -105,7 +105,7 @@ export const vi: Record<MessageKey, string> = {
   'unit.L1.7.name': 'Từ hàng cơ sở',
   'unit.G1.1.name': 'Mưa: bốn phím',
   'unit.G1.2.name': 'Mưa: hàng cơ sở',
-  'unit.G1.3.name': 'Mưa: từ ngắn',
+  'unit.G1.3.name': 'Lửa: từ ngắn',
   'unit.B1.name': 'Bão: hàng cơ sở',
 
   'unit.L1.1.tip': 'Hai ngón trỏ đặt trên F và J. Hãy sờ thấy hai gờ nhỏ nhé!',
@@ -127,7 +127,7 @@ export const vi: Record<MessageKey, string> = {
   'unit.stars': '{n} trên 3 sao',
   'lock.lesson0': 'Hãy hoàn thành "{units}" trước.',
   'lock.lesson': 'Hãy qua {units} với độ chính xác từ 90% trở lên trước.',
-  'lock.game': 'Hãy thắng {units} trước (từ 1 sao trở lên).',
+  'lock.game': 'Hãy qua {units} trước.',
   'lock.boss': 'Hãy qua {units} trước.',
 
   'home.continue': 'Tiếp tục: {unit}',
@@ -262,4 +262,83 @@ export const vi: Record<MessageKey, string> = {
   'import.done.one': 'Đã khôi phục {n} người chơi.',
   'import.done.other': 'Đã khôi phục {n} người chơi.',
   'import.failed': 'Chưa lưu được {name}. Những phần khác không bị mất.',
+
+  // REVIEW: needs native check (rain game strings)
+  'unit.G1.1.tip':
+    'Lần này chỉ có bốn phím: F, J, D và K. Nhìn giọt nước, tìm phím bằng ngón tay, rồi nhấn!',
+  'unit.G1.2.tip':
+    'Cả hàng cơ sở rơi xuống từ trên trời. Giữ các ngón đặt trên đúng phím của mình.',
+  'unit.G1.3.tip': 'Giờ là quả cầu lửa mang cả từ rơi xuống. Gõ từng từ, từ chữ đầu đến chữ cuối.',
+  'unit.B1.tip':
+    'Có bão! Phím lẻ và từ rơi cùng nhau, và cơn bão không chậm lại, nên ai cũng gặp cùng một bài kiểm tra. Hãy bình tĩnh và giữ các ngón ở hàng cơ sở.',
+
+  'game.intro.how.rain':
+    'Gõ chữ trên mỗi giọt mưa trước khi nó chạm nước. Mỗi giọt bạn làm vỡ sẽ đẩy nước xuống thấp hơn!',
+  'game.intro.how.fire':
+    'Gõ từ trên mỗi quả cầu lửa đang rơi trước khi nó chạm đất. Mỗi từ gõ xong sẽ dập bớt lửa!',
+  'game.intro.keys': 'Các phím trong trò chơi',
+  'game.intro.goal.rain':
+    'Hãy làm vỡ cả {n} giọt và gõ đúng ít nhất {pct}% số chữ. Chính xác là quan trọng nhất, nhanh là thứ hai.',
+  'game.intro.goal.fire':
+    'Hãy chặn cả {n} quả cầu lửa và gõ đúng ít nhất {pct}% số chữ. Chính xác là quan trọng nhất, nhanh là thứ hai.',
+  'game.intro.how.storm':
+    'Có giông bão! Phím lẻ và cả từ cùng rơi xuống. Gõ từng cái trước khi nó chạm nước, mỗi cái gõ xong sẽ đẩy nước xuống thấp hơn.',
+  'game.intro.goal.storm':
+    'Hãy chặn cả {n} giọt và gõ đúng ít nhất {pct}% số chữ. Cơn bão không chậm lại cho ai, nên hãy hít một hơi và giữ các ngón ở hàng cơ sở.',
+  'game.intro.surge':
+    'Chú ý: đi được {pct}% chặng đường thì mọi thứ nhanh gấp đôi và số giọt rơi cũng gấp đôi. Hãy bình tĩnh và giữ các ngón ở hàng cơ sở!',
+  'game.surge': 'Nhanh lên!',
+  'game.intro.assist': 'Chế độ dễ hơn: giọt mưa rơi chậm hơn',
+  'game.intro.assistNote':
+    'Chế độ này không bao giờ làm mất sao. Bạn bật hoặc tắt lúc nào cũng được.',
+  'game.intro.start': 'Bắt đầu',
+  'game.intro.pressKey': 'Nhấn Enter hoặc phím cách để bắt đầu',
+  'game.canvas.rain': 'Trò chơi mưa. Các chữ rơi trong giọt mưa: hãy gõ chúng trước khi chạm nước.',
+  'game.canvas.fire':
+    'Trò chơi lửa. Các từ rơi trong quả cầu lửa: hãy gõ chúng trước khi chạm đất.',
+  'game.canvas.storm':
+    'Cơn bão. Phím lẻ và từ rơi trong giọt mưa: hãy gõ chúng trước khi chạm nước.',
+  'game.hud.score': 'Điểm',
+  'game.hud.combo': 'Chuỗi đúng',
+  'game.hud.accuracy': 'Chính xác',
+  'game.hud.water': 'Nước',
+  'game.hud.fire': 'Lửa',
+  'game.hud.drops': 'Giọt',
+  'game.hud.pause': 'Tạm dừng (Esc)',
+  'game.go': 'Bắt đầu!',
+
+  'game.pause.title': 'Đang tạm dừng',
+  'game.pause.body': 'Hít thở một chút nhé. Sau khi tiếp tục sẽ có đếm ngược 3 giây.',
+  'game.pause.resume': 'Tiếp tục',
+  'game.pause.restart': 'Chơi lại từ đầu',
+  'game.pause.map': 'Về bản đồ',
+
+  'game.won.title': 'Ngôi nhà an toàn rồi!',
+  'game.won.note.rain': 'Mọi giọt mưa đã vỡ và ngôi nhà vẫn đủ khô ráo.',
+  'game.won.note.fire': 'Mọi quả cầu lửa đã tắt và ngôi nhà an toàn.',
+  'game.won.note.storm': 'Bạn đã vượt qua cơn bão và ngôi nhà an toàn. Hàng cơ sở là của bạn rồi!',
+  'game.failed.title': 'Suýt nữa rồi!',
+  'game.failed.note':
+    'Bạn đã chơi đến hết, nhưng trò này cần độ chính xác {goal}% mà bạn đạt {pct}%. Thử lại, gõ cẩn thận hơn một chút nhé!',
+  'game.flooded.title': 'Ùm! Ngôi nhà bị ướt rồi.',
+  'game.flooded.note':
+    'Nhưng bạn đã giữ nhà an toàn được {time}. Đó là một khởi đầu tốt. Mình thử lại nhé!',
+  'game.burned.title': 'Ôi không! Ngôi nhà bị cháy rồi.',
+  'game.burned.note':
+    'Nhưng bạn đã giữ nhà an toàn được {time}. Đó là một khởi đầu tốt. Mình thử lại nhé!',
+  'game.record': 'Kỷ lục mới!',
+  'game.stat.combo': 'Chuỗi đúng dài nhất',
+  'game.stat.water': 'Mực nước cao nhất',
+  'game.stat.fire': 'Lửa cao nhất',
+  'game.stat.scorePct': 'Trên điểm cao nhất',
+  'game.lightning': 'Ngón tay tia chớp! Bạn nằm trong 5% điểm cao nhất.',
+  'game.again': 'Chơi lại',
+  'game.again.key': 'Nhấn Enter để chơi lại',
+  'game.assist.suggest':
+    'Màn này hơi khó hai lần liền. Bạn muốn thử chế độ dễ hơn không? Mọi thứ rơi chậm hơn và bạn vẫn giữ nguyên các sao.',
+  'game.assist.on': 'Bật chế độ dễ hơn',
+  'game.assist.done': 'Đã bật chế độ dễ hơn. Hãy nhấn "Chơi lại"!',
+
+  'time.minSec': '{m} phút {s} giây',
+  'time.sec': '{s} giây',
 };

@@ -83,8 +83,8 @@ Stage 5  Cụm từ và câu ngắn                    (M6 — sau MVP)
 
 1. `L0` mở ngay. `L1.1` mở khi `L0` hoàn tất (`lesson0Done`).
 2. Bài học `Lx.y` mở khi bài học kề trước **đã qua** (≥ 90%).
-3. Game level `Gx.y` mở khi **mọi bài học** trong cột "Yêu cầu bài học" của nó đã qua (xem bảng từng Stage).
-4. Boss `Bx` mở khi mọi game level `Gx.*` có **≥ 1★**.
+3. Game level `Gx.y` mở khi **mọi bài học** trong cột "Yêu cầu bài học" của nó đã qua (xem bảng từng Stage). Game **qua** khi thắng và đủ độ chính xác của level (GAME_RULES mục 7).
+4. Boss `Bx` mở khi mọi game level `Gx.*` đã **qua**.
 5. Bài học đầu của Stage `x+1` mở khi boss `Bx` **đã qua**.
 6. Bài/level đã qua có thể chơi lại bất cứ lúc nào (cải thiện sao/kỷ lục).
 7. Lý do khoá hiển thị cho người chơi (i18n) nêu rõ điều kiện cần.
@@ -132,14 +132,19 @@ Bộ từ cho `L1.7`, `G1.3`, `B1` (chỉ dùng chữ `a s d f g h j k l`):
 
 ### Game level Stage 1
 
-| ID | Yêu cầu bài học | Target | Charset/Từ | fallSpeed (px/s) | spawnEveryMs | maxActive | quota | waterPerMiss | caseSens |
-|---|---|---|---|---|---|---|---|---|---|
-| `G1.1` | L1.1–L1.2 | 1 ký tự | `f j d k` | 55 | 2600 | 3 | 25 | 10 | không |
-| `G1.2` | L1.1–L1.6 | 1 ký tự | `a s d f g h j k l ;` | 65 | 2300 | 3 | 30 | 10 | không |
-| `G1.3` | L1.7 | từ 3–5 chữ | từ hàng cơ sở | 55 | 3600 | 3 | 20 | 14 | không |
-| `B1` (bão) | cả 3 game level `G1.*` ≥ 1★ | 1 ký tự + từ trộn (70% ký tự / 30% từ) | hàng cơ sở | 80 | 1900 | 5 | 40 | 10 / 14 | không |
+Bảng dưới là giá trị **lúc bắt đầu màn**. Chủ sản phẩm yêu cầu (2026-11-30): game sau có nhiều chữ hơn và rơi dày hơn game trước; số giọt mỗi màn **gấp đôi** bản đầu (80, 120, 60 từ); càng về cuối màn càng khó (cột "Ramp cuối màn"), và khi đi được **75% màn thì tốc độ rơi, nhịp giọt và số giọt cùng lúc đều ×2** (GAME_RULES mục 10); điều kiện qua là 90%, 80%, 70% độ chính xác; gõ đúng làm nước rút (`waterPerPop`); game 3 là **game lửa**. Giá trị khởi đầu được hạ nhẹ so với bản đầu để sau khi nhân đôi vẫn vừa sức người thạo phím. Giá trị cụ thể ở `src/data/curriculum.ts`, được kiểm bằng `tests/data/rain-levels.test.ts` và bot mô phỏng.
 
-Hàng cơ sở khi `maxActive` = 5 mà bộ ký tự = 10 → hợp lệ. Với `G1.1` (4 ký tự), `maxActive` hiệu dụng = 3 (do luật "không trùng ký tự đầu") là ổn.
+| ID | Theme | Yêu cầu bài học | Target | Charset/Từ | fallSpeed (px/s) | spawnEveryMs | maxActive | quota | Qua khi chính xác ≥ | waterPerMiss | waterPerPop | Ramp cuối màn (fall × / gap × / maxActive) | caseSens |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `G1.1` | mưa | L1.1–L1.2 | 1 ký tự | `f j d k` | 50 | 2400 | 3 | 80 | 90% | 10 | 2 | 1,05 / 0,9 / 3 | không |
+| `G1.2` | mưa | L1.1–L1.6 | 1 ký tự | `a s d f g h j k l ;` | 55 | 2000 | 3 | 120 | 80% | 10 | 2 | 1,05 / 0,85 / 4 | không |
+| `G1.3` | **lửa** | L1.7 | từ 2–5 chữ | từ hàng cơ sở | 40 | 4200 | 3 | 60 | 70% | 8 | 5 | 1,05 / 0,9 / 3 | không |
+| `B1` (bão) | **bão** | G1.1–G1.3 đã qua | 70% phím lẻ, 30% từ | 10 phím + 27 từ hàng cơ sở | 52 | 2300 | 3 | 100 | 85% | 10 (từ 12) | 3 | 1,05 / 0,9 / 4 | không |
+
+Số chữ của cả màn: G1.1 = 80, G1.2 = 120, G1.3 ≈ 224 (60 từ, trung bình 3,7 chữ). Chữ mỗi giây trong đợt tăng tốc (tốc độ đầu): khoảng 0,9, 1,2 và 2,0. Mỗi màn chơi khoảng 2 phút 15 giây, 2 phút 45 giây và 3 phút (người thạo phím). Game lửa có `waterPerMiss` nhỏ và `waterPerPop` lớn (một quả lọt +8, một từ gõ xong −5) vì từ dài khó theo kịp trong đợt tăng tốc.
+Trong đợt tăng tốc `maxActive` nhân đôi nhưng không quá 8 (số làn) và không quá số ký tự đầu khác nhau của bộ chữ (G1.1 chỉ có 4). Một level có thể trộn phím lẻ và từ bằng `wordShare` (tỉ lệ giọt là từ).
+
+**Bão B1 (đã làm):** bài kiểm tra cuối Stage 1, theme `storm` (giông bão: bầu trời tối, thỉnh thoảng có chớp). Mở khi cả 3 game đã qua. Trộn 10 phím hàng cơ sở với 27 từ hàng cơ sở, **70% phím lẻ / 30% từ**. Khác với game: tốc độ **không thích ứng** (cố định 1,0; Assist 0,85) để mọi người làm cùng một bài kiểm tra; cần chính xác **≥ 85%** để qua; một quả từ lọt làm nước dâng 12 thay vì 10. Có cả đợt tăng tốc ×2 ở 75%. 100 giọt (≈ 180 chữ, ít chữ hơn G1.3 vì 70% giọt chỉ là một phím) và khoảng 3 phút 15 giây với người thạo phím. Với bot mô phỏng: người thạo phím (24 từ/phút) qua 6/6 nhưng nước lên tới khoảng 44%, người chính xác gõ chậm (18 từ/phút) qua 5/6, người cực nhanh qua 6/6, người mới tập ngập 6/6.
 
 ---
 

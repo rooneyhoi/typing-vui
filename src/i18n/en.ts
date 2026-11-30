@@ -107,7 +107,7 @@ export const en = {
   'unit.L1.7.name': 'Home row words',
   'unit.G1.1.name': 'Rain: four keys',
   'unit.G1.2.name': 'Rain: the home row',
-  'unit.G1.3.name': 'Rain: short words',
+  'unit.G1.3.name': 'Fire: short words',
   'unit.B1.name': 'Storm: the home row',
 
   'unit.L1.1.tip': 'Your index fingers rest on F and J. Feel the little bumps!',
@@ -131,7 +131,7 @@ export const en = {
   'unit.stars': '{n} of 3 stars',
   'lock.lesson0': 'Finish "{units}" first.',
   'lock.lesson': 'Pass {units} with 90% accuracy or more first.',
-  'lock.game': 'Win {units} first (1 star or more).',
+  'lock.game': 'Pass {units} first.',
   'lock.boss': 'Pass {units} first.',
 
   'home.continue': 'Continue: {unit}',
@@ -270,6 +270,86 @@ export const en = {
   'import.done.one': 'Restored {n} player.',
   'import.done.other': 'Restored {n} players.',
   'import.failed': 'Could not save {name}. Nothing else was lost.',
+
+  'unit.G1.1.tip':
+    'Only four keys this time: F, J, D and K. Look at the drop, find the key with your fingers, press!',
+  'unit.G1.2.tip':
+    'The whole home row falls from the sky. Keep your fingers resting on their keys.',
+  'unit.G1.3.tip':
+    'Fireballs with whole words fall now. Type each word from its first letter to its last.',
+  'unit.B1.tip':
+    'A storm! Keys and words fall together and the storm never slows down, so everyone gets the same test. Stay calm and keep your fingers home.',
+
+  'game.intro.how.rain':
+    'Type the letter on each raindrop before it reaches the water. Every drop you pop pushes the water back down!',
+  'game.intro.how.fire':
+    'Type each word on a falling fireball before it hits the ground. Every word you finish puts out some of the fire!',
+  'game.intro.keys': 'Keys in this game',
+  'game.intro.goal.rain':
+    'Pop all {n} drops and get at least {pct}% of your letters right. Accuracy comes first, speed second.',
+  'game.intro.goal.fire':
+    'Stop all {n} fireballs and get at least {pct}% of your letters right. Accuracy comes first, speed second.',
+  'game.intro.how.storm':
+    'A thunderstorm! Keys and whole words fall together. Type each one before it reaches the water, and every one you finish pushes the water back down.',
+  'game.intro.goal.storm':
+    'Stop all {n} drops and get at least {pct}% of your letters right. The storm never slows down for anyone, so take a breath and keep your fingers home.',
+  'game.intro.surge':
+    'Careful: after {pct}% of the way, everything speeds up and twice as many drops fall. Stay calm and keep your fingers home!',
+  'game.surge': 'Faster!',
+  'game.intro.assist': 'Easier mode: the drops fall more slowly',
+  'game.intro.assistNote':
+    'It never takes stars away. You can switch it on or off whenever you like.',
+  'game.intro.start': 'Start',
+  'game.intro.pressKey': 'Press Enter or Space to start',
+  'game.canvas.rain':
+    'The rain game. Letters fall inside raindrops: type them before they reach the water.',
+  'game.canvas.fire':
+    'The fire game. Words fall inside fireballs: type them before they hit the ground.',
+  'game.canvas.storm':
+    'The storm. Keys and words fall inside raindrops: type them before they reach the water.',
+  'game.hud.score': 'Score',
+  'game.hud.combo': 'Combo',
+  'game.hud.accuracy': 'Accuracy',
+  'game.hud.water': 'Water',
+  'game.hud.fire': 'Fire',
+  'game.hud.drops': 'Drops',
+  'game.hud.pause': 'Pause (Esc)',
+  'game.go': 'Go!',
+
+  'game.pause.title': 'Paused',
+  'game.pause.body': 'Take a breath. After you continue there is a 3 second countdown.',
+  'game.pause.resume': 'Continue',
+  'game.pause.restart': 'Start over',
+  'game.pause.map': 'Back to the map',
+
+  'game.won.title': 'The house is safe!',
+  'game.won.note.rain': 'Every drop is gone and the house stayed dry enough.',
+  'game.won.note.fire': 'Every fireball is out and the house is safe.',
+  'game.won.note.storm': 'You weathered the storm and the house is safe. The home row is yours!',
+  'game.failed.title': 'So close!',
+  'game.failed.note':
+    'You got all the way through, but this game needs {goal}% accuracy and you had {pct}%. Try again, a little more carefully!',
+  'game.flooded.title': 'Splash! The house got wet.',
+  'game.flooded.note':
+    'But you kept the house safe for {time}. That is a good start. Let us try again!',
+  'game.burned.title': 'Oh no! The house caught fire.',
+  'game.burned.note':
+    'But you kept the house safe for {time}. That is a good start. Let us try again!',
+  'game.record': 'New record!',
+  'game.stat.combo': 'Best combo',
+  'game.stat.water': 'Highest water',
+  'game.stat.fire': 'Highest fire',
+  'game.stat.scorePct': 'Of the best score',
+  'game.lightning': 'Lightning fingers! You are in the top 5% of scores.',
+  'game.again': 'Play again',
+  'game.again.key': 'Press Enter to play again',
+  'game.assist.suggest':
+    'That one was tricky twice in a row. Want to try easier mode? Everything falls more slowly and you keep all your stars.',
+  'game.assist.on': 'Turn on easier mode',
+  'game.assist.done': 'Easier mode is on. Press "Play again"!',
+
+  'time.minSec': '{m} min {s} s',
+  'time.sec': '{s} s',
 } as const;
 
 export type MessageKey = keyof typeof en;

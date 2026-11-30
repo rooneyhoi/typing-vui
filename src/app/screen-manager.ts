@@ -1,14 +1,15 @@
 import type { App } from './app';
 import { h, type Child } from './dom';
 import { buildShell } from './components/shell';
-import type { LessonId } from '../data/curriculum';
+import type { BossId, GameId, LessonId } from '../data/curriculum';
 
 export type Route =
   | { name: 'profiles' }
   | { name: 'create' }
   | { name: 'home' }
   | { name: 'backup'; back: 'profiles' | 'home' }
-  | { name: 'lesson'; id: LessonId };
+  | { name: 'lesson'; id: LessonId }
+  | { name: 'game'; id: GameId | BossId };
 
 export type ScreenFactory<R extends Route = Route> = (app: App, route: R) => HTMLElement;
 

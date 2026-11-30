@@ -127,12 +127,14 @@ test('AC-M1.1: L0, then L1.1 to L1.7 in order; each lesson stays locked until th
     expect(await unitState(page, id), `${id} after`).toBe('passed');
   }
 
-  // Games and the storm are listed and unlocked by lessons, but are not playable until M2.
-  await expect(page.locator('li[data-unit="G1.1"]')).toContainText('Coming soon');
+  // The three games are playable now (M2); the storm comes in M3.
+  expect(await unitState(page, 'G1.1')).toBe('open');
+  await expect(page.locator('li[data-unit="G1.1"] button')).toBeVisible();
   expect(await unitState(page, 'G1.3')).toBe('open');
+  await expect(page.locator('li[data-unit="G1.3"]')).toContainText('Fire: short words');
+  await expect(page.locator('li[data-unit="G1.3"] button')).toBeVisible();
   expect(await unitState(page, 'B1')).toBe('locked');
-  await expect(page.locator('li[data-unit="B1"]')).toContainText('Win ');
-  await expect(page.getByText('You have finished everything that is ready.')).toBeVisible();
+  await expect(page.locator('li[data-unit="B1"]')).toContainText('Pass ');
   await page.screenshot({ path: testInfo.outputPath('map-done.png'), fullPage: true });
 
   const saved = await savedProfile(page);

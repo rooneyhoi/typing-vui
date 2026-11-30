@@ -46,7 +46,7 @@ Tên hiển thị chính thức do chủ sản phẩm quyết định sau; để
 
 ### Không làm trong Phase 1
 
-Backend, tài khoản thật, leaderboard so với người khác, realtime, chat, PWA, nhiều theme, mobile gameplay, QWERTZ/AZERTY (chỉ để chỗ trong kiến trúc), gõ tiếng Việt Telex/VNI.
+Backend, tài khoản thật, leaderboard so với người khác, realtime, chat, PWA, nhiều theme (ngoại lệ do chủ sản phẩm yêu cầu 2026-11-30: game số 3 của Stage 1 là game lửa, cùng luật với game mưa), mobile gameplay, QWERTZ/AZERTY (chỉ để chỗ trong kiến trúc). Gõ tiếng Việt **không còn trong danh sách này**: chủ sản phẩm đã chấp nhận làm, chỉ với bộ gõ Telex, như milestone M2_VI (`docs/VIETNAMESE_TYPING_PLAN.md`); phần tiếng Anh giữ nguyên.
 
 ---
 
@@ -131,7 +131,8 @@ Bố cục (1280×720):
 ```
 
 - Giọt nước mang **1 ký tự** (Stage 1–2) hoặc **một từ/cụm** (Stage 3+). Gõ đúng thì giọt vỡ thành tia nước + âm "pop"; gõ chưa hết từ thì các chữ đã gõ đổi màu.
-- Giọt chạm mặt nước = nước dâng, combo về 0. Nước tới 100% = **ngập nhà**, màn kết thúc.
+- Giọt chạm mặt nước = nước dâng, combo về 0. Nước tới 100% = **ngập nhà**, màn kết thúc. Gõ đúng một giọt thì nước **rút xuống** (hình vẽ nước tụt êm, thấy rõ). Càng về cuối màn giọt càng dày, rơi càng nhanh và nhiều giọt cùng lúc hơn. Khi đi được 75% màn, tốc độ rơi, nhịp giọt và số giọt cùng lúc đều tăng gấp đôi (hiện "Nhanh lên!", màn giới thiệu báo trước). Muốn **qua** phải thắng và đạt độ chính xác của game (90%, 80%, 70% cho 3 game đầu); chỉ 5% điểm cao nhất mới cần gõ nhanh (GAME_RULES mục 5).
+- **Game lửa:** thay giọt mưa bằng quả cầu lửa mang từ, thay nước bằng lửa dâng quanh nhà; gõ xong một từ thì lửa dịu bớt. Ngập thành "cháy nhà". Luật và điểm giống hệt game mưa.
 - Luật chi tiết: `GAME_RULES.md`.
 - **Pre-level:** màn giới thiệu ngắn: phím sẽ xuất hiện, mẹo, nút **Bắt đầu** (Enter/Space). Đếm ngược 3-2-1.
 - **Tạm dừng:** `Esc` hoặc khi cửa sổ mất focus. Menu: Tiếp tục / Chơi lại / Về Home. Sau tiếp tục: đếm ngược 3 giây.

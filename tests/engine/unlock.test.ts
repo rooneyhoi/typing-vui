@@ -102,15 +102,34 @@ describe('unlock rules (LEVELS.md section 2)', () => {
 });
 
 describe('what can be played in this version', () => {
-  it('lessons are playable; games and the storm are not until M2', () => {
-    for (const def of UNITS) {
-      expect(isPlayable(def), def.id).toBe(def.kind === 'lesson' || def.kind === 'lesson0');
-    }
+  it('lessons, the three games and the storm are all playable', () => {
+    const playable = new Set([
+      'L0',
+      'L1.1',
+      'L1.2',
+      'L1.3',
+      'L1.4',
+      'L1.5',
+      'L1.6',
+      'L1.7',
+      'G1.1',
+      'G1.2',
+      'G1.3',
+      'B1',
+    ]);
+    for (const def of UNITS) expect(isPlayable(def), def.id).toBe(playable.has(def.id));
   });
 
   it('never offers a locked unit', () => {
     expect(canStart(getUnit('L1.2')!, progressWith(['L0']))).toBe(false);
-    expect(canStart(getUnit('G1.1')!, progressWith(['L0', 'L1.1', 'L1.2']))).toBe(false); // not playable yet
+    expect(canStart(getUnit('G1.1')!, progressWith(['L0', 'L1.1']))).toBe(false);
+    expect(canStart(getUnit('G1.1')!, progressWith(['L0', 'L1.1', 'L1.2']))).toBe(true);
+    const lessons = ['L0', 'L1.1', 'L1.2', 'L1.3', 'L1.4', 'L1.5', 'L1.6', 'L1.7'] as const;
+    expect(canStart(getUnit('G1.3')!, progressWith([...lessons.slice(0, 7)]))).toBe(false);
+    expect(canStart(getUnit('G1.3')!, progressWith([...lessons]))).toBe(true);
+    // The storm opens once all three games are passed, and not before.
+    expect(canStart(getUnit('B1')!, progressWith([...lessons, 'G1.1', 'G1.2']))).toBe(false);
+    expect(canStart(getUnit('B1')!, progressWith([...lessons, 'G1.1', 'G1.2', 'G1.3']))).toBe(true);
   });
 
   it('nextUnit points at the first open lesson along the journey', () => {
@@ -122,10 +141,11 @@ describe('what can be played in this version', () => {
   it('nextUnit is null when nothing playable is left', () => {
     const all = UNITS.map((u) => u.id);
     expect(nextUnit(progressWith(all))).toBeNull();
-    // Only unplayable games are open: still nothing to offer.
-    expect(
-      nextUnit(progressWith(['L0', 'L1.1', 'L1.2', 'L1.3', 'L1.4', 'L1.5', 'L1.6', 'L1.7'])),
-    ).toBeNull();
+    const lessons = ['L0', 'L1.1', 'L1.2', 'L1.3', 'L1.4', 'L1.5', 'L1.6', 'L1.7'] as const;
+    // After the lessons the first rain game is next.
+    expect(nextUnit(progressWith([...lessons]))?.id).toBe('G1.1');
+    // After the three games the storm is the last thing on the journey.
+    expect(nextUnit(progressWith([...lessons, 'G1.1', 'G1.2', 'G1.3']))?.id).toBe('B1');
   });
 
   it('followingUnit gives the next entry on the journey', () => {

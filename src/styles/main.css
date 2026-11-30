@@ -1153,3 +1153,119 @@ p.banner {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= M2: rain game ================= */
+
+/* The game must fit one screen without scrolling, so the playfield width follows the window
+   height: canvas ratio is 1280:430, and about 330px go to the top bar, HUD and keyboard. */
+.main:has(.game-marker) {
+  max-width: 1280px;
+  padding: 10px 16px 12px;
+}
+
+.game-column {
+  width: min(100%, calc((100vh - 330px) * 2.977));
+  min-width: min(100%, 640px);
+  margin: 0 auto;
+}
+
+.game-hud {
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.game-hud .lesson-name {
+  font-size: 1.2rem;
+}
+
+.game-hud .hud-item {
+  padding: 1px 10px;
+  font-size: 0.9rem;
+}
+
+.water-bar {
+  display: inline-block;
+  width: 56px;
+  height: 10px;
+  margin-left: 6px;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: var(--surface);
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.water-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #2e7ddc;
+}
+
+.game-area {
+  position: relative;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #cfeaff;
+  outline: none;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 430;
+}
+
+.game-banners {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  z-index: 2;
+  width: min(92%, 720px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.game-kb {
+  margin-top: 8px;
+  padding: 6px;
+  gap: 4px;
+}
+
+.game-kb .kb-row {
+  gap: 4px;
+}
+
+.game-kb .key {
+  height: clamp(24px, 4.2vh, 40px);
+}
+
+.game-kb .key-finger {
+  display: none;
+}
+
+.assist-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.assist-row input {
+  width: 22px;
+  height: 22px;
+}
+
+.assist-row .hint {
+  grid-column: 2;
+  margin: 0;
+}
+
+.record-badge {
+  margin: 4px 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #8a4b00;
+}

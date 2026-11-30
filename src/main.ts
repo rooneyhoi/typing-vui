@@ -6,6 +6,7 @@ import { App } from './app/app';
 import { ScreenManager } from './app/screen-manager';
 import { backupScreen } from './app/screens/backup';
 import { createScreen } from './app/screens/create';
+import { gameScreen } from './app/screens/game';
 import { homeScreen } from './app/screens/home';
 import { lessonScreen } from './app/screens/lesson';
 import { lesson0Screen } from './app/screens/lesson0';
@@ -43,6 +44,7 @@ function start(): void {
     create: createScreen,
     home: homeScreen,
     backup: backupScreen,
+    game: gameScreen,
     lesson: (a, route) => (route.id === 'L0' ? lesson0Screen(a, route) : lessonScreen(a, route)),
   });
   app.nav.go({ name: 'profiles' });

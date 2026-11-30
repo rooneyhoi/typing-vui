@@ -1,6 +1,7 @@
 import type { App } from '../app';
 import { h } from '../dom';
 import { daysSince } from '../dates';
+import { openUnit } from '../open-unit';
 import { screenContainer } from '../screen-manager';
 import { avatarGlyph } from '../../data/avatars';
 import { STAGES, getUnit, unitsOfStage, type UnitDef, type UnitId } from '../../data/curriculum';
@@ -21,6 +22,11 @@ const ICON: Record<UnitDef['kind'], string> = {
   game: '💧',
   boss: '⛈',
 };
+
+/** The fire game wears a flame; every other game a drop. */
+function unitIcon(def: UnitDef): string {
+  return def.kind === 'game' && def.rain?.theme === 'fire' ? '🔥' : ICON[def.kind];
+}
 
 function unitName(id: UnitId): string {
   return t(`unit.${id}.name` as const);
@@ -51,10 +57,6 @@ function starsText(n: number): HTMLElement {
   );
 }
 
-function startUnit(app: App, def: UnitDef): void {
-  if (def.kind === 'lesson0' || def.kind === 'lesson') app.nav.go({ name: 'lesson', id: def.id });
-}
-
 function unitTile(app: App, def: UnitDef, profile: Profile): HTMLElement {
   const status = unitStatus(def, profile.progress);
   const playable = isPlayable(def);
@@ -74,7 +76,7 @@ function unitTile(app: App, def: UnitDef, profile: Profile): HTMLElement {
         type: 'button',
         class: status.state === 'passed' ? 'btn btn-small' : 'btn btn-small btn-primary',
         'aria-label': `${label}: ${name}`,
-        onclick: () => startUnit(app, def),
+        onclick: () => openUnit(app, def),
       },
       label,
     );
@@ -86,7 +88,7 @@ function unitTile(app: App, def: UnitDef, profile: Profile): HTMLElement {
     h(
       'div',
       { class: 'unit-head' },
-      h('span', { class: 'unit-icon', 'aria-hidden': 'true' }, ICON[def.kind]),
+      h('span', { class: 'unit-icon', 'aria-hidden': 'true' }, unitIcon(def)),
       h(
         'div',
         {},
@@ -115,7 +117,7 @@ export function homeScreen(app: App): HTMLElement {
   const continueButton = next
     ? h(
         'button',
-        { type: 'button', class: 'btn btn-primary', onclick: () => startUnit(app, next) },
+        { type: 'button', class: 'btn btn-primary', onclick: () => openUnit(app, next) },
         t('home.continue', { unit: unitName(next.id) }),
       )
     : h('p', { class: 'lead' }, t('home.allDone'));
